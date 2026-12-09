@@ -4388,7 +4388,7 @@ function wire(){const h=WN.querySelector("#stwh");let st=null;
   if(t.matches&&t.matches("[data-rk]")&&ar.includes(e.key)){e.preventDefault();const g=[...t.closest("[role=radiogroup]").querySelectorAll("[data-rk]:not(:disabled):not([aria-disabled='true'])")];if(!g.length)return;const idx=Math.max(0,g.indexOf(t));const n=e.key=="Home"?g[0]:e.key=="End"?g[g.length-1]:g[(idx+(e.key=="ArrowRight"||e.key=="ArrowDown"?1:g.length-1))%g.length];if(n)pick(n.dataset.rk,n.dataset.rv)}});
  WN.addEventListener("wheel",tabsWheel,{passive:false})}
 function mount(){if(WN)return WN;WN=document.createElement("section");WN.id="stwin";WN.tabIndex=-1;WN.setAttribute("role","dialog");WN.setAttribute("aria-modal","false");WN.setAttribute("aria-labelledby","stwt");WN.hidden=true;
- WN.innerHTML=`<div class="stw-h" id="stwh" title="${esc(T("Déplacer pour repositionner"))}"><span aria-hidden="true">⚙</span><b id="stwt"></b><button type="button" class="ib" id="stwf" aria-label="${esc(T("Plein écran"))}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><button type="button" class="ib" id="stwx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="stbody"></div>`+["n","s","e","w","ne","nw","se","sw"].map(d=>`<i class="stw-r" data-d="${d}" aria-hidden="true"></i>`).join("");
+ WN.innerHTML=`<div class="stw-h" id="stwh" title="${esc(T("Déplacer pour repositionner"))}"><span aria-hidden="true">⚙</span><b id="stwt"></b><button type="button" class="ib" id="stwf" aria-label="${esc(T("Plein écran"))}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><button type="button" class="ib popup-close" id="stwx" aria-label="${esc(T("Fermer"))}" title="${esc(T("Fermer"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div id="stbody"></div>`+["n","s","e","w","ne","nw","se","sw"].map(d=>`<i class="stw-r" data-d="${d}" aria-hidden="true"></i>`).join("");
  document.body.append(WN);wire();return WN}
 window.openSettings=function(initTab){mount();if(initTab&&TABS.some(x=>x[0]==initTab))tab=initTab;clearTimeout(rsTimer);clearTimeout(delTimer);clearTimeout(stMsgTimer);stMsg={text:"",tone:""};rsArmed=false;delArm=null;logoErr="";openSnap=snapOf(P);WN.hidden=false;if(typeof zRaise==="function")zRaise(WN);else{window.__winZ=Math.max(window.__winZ||75,75)+1;WN.style.zIndex=window.__winZ}P.win.open=true;save();geo();render();if(typeof window.__syncScrollLock==="function")window.__syncScrollLock();WN.focus({preventScroll:true})};
 function closeSettings(){if(!WN||WN.hidden)return;clearTimeout(rsTimer);clearTimeout(delTimer);clearTimeout(stMsgTimer);rsArmed=false;delArm=null;stMsg={text:"",tone:""};logoErr="";WN.hidden=true;P.win.open=false;save();if(typeof window.__syncScrollLock==="function")window.__syncScrollLock();const b=document.getElementById("bu");b&&b.focus&&b.focus()}
@@ -4965,7 +4965,7 @@ sib=a?(S.aud||[]).filter(x=>x.bid==a.bid&&x.id!=a.id):[],
 exists=a&&AUD_TAB[a.ent]&&(a.ent=="pay"?S.deliv.some(d=>String(d.id)==String(a.eid).split(":")[0]):(S[a.ent]||[]).some(x=>x.id==a.eid)),
 go=exists?AUD_TAB[a.ent]:"",
 rs=a&&a.act=="delete"&&a.snap?(audRsOf(a)?`<p class="mut adn">Restauré le ${esc(new Date(audRsOf(a).ts).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}))}${audRsOf(a).by?" par "+esc(audRsOf(a).by):""}.</p>`:`<button type="button" class="btn" data-hrs="${a.id}">Restaurer cet élément</button>`):"";
-return`<div class="adh">${audAv(w,true)}<div class="adt"><h3 id="adt">${esc(w||"Utilisateur non identifié")}</h3>${sub?`<small class="mut">${esc(sub)}</small>`:""}<span class="pill pa ${act}">${audLab(act)}</span></div><button type="button" class="btn g s adx" data-hcl aria-label="Fermer">✕</button></div>
+return`<div class="adh">${audAv(w,true)}<div class="adt"><h3 id="adt">${esc(w||"Utilisateur non identifié")}</h3>${sub?`<small class="mut">${esc(sub)}</small>`:""}<span class="pill pa ${act}">${audLab(act)}</span></div><button type="button" class="adx popup-close" data-hcl aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
 <div class="adbody"><p class="adsum">${esc(sum)}</p>${rs?`<div class="adrs">${rs}</div>`:""}<dl class="adm">${meta.map(m=>`<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join("")}</dl>
 <div class="adh4r"><h4 class="adh4">${ttl}${ch.length?" ("+ch.length+")":""}</h4>${cc?'<button type="button" class="btn g s" data-hjs>Copier en JSON</button>':""}</div>${cards||(a&&a.res=="fail"?"":'<p class="mut">Aucun détail de champ n’est enregistré pour cette entrée.</p>')}${masked?'<p class="mut adn">Les informations sensibles (code de sécurité, CIN, téléphone) sont masquées.</p>':""}
 ${sib.length?`<h4 class="adh4">Autres changements de la même opération (${sib.length})</h4><div class="adsib">${sib.slice(0,8).map(x=>`<button type="button" class="hsib" data-hopen="a${x.id}"><span class="pill pa ${x.act}">${audLab(x.act)}</span><span>${esc(x.ref)}</span></button>`).join("")}${sib.length>8?`<p class="mut">… et ${sib.length-8} autre(s)</p>`:""}</div>`:""}
@@ -6858,7 +6858,7 @@ function askProcDelConfirm(opts){
 window.askProcDelConfirm=askProcDelConfirm;
 function dlg(title,body,ok,o={}){const d=$("#dg"),fm0=$("#fm");if(window.__ppdgReset)window.__ppdgReset();const fm=document.createElement("form");fm.method="dialog";fm.id="fm";if(fm0)fm0.replaceWith(fm);else d.append(fm);d.onclose=null;d.classList.remove("upop","ucard");d.style.top=d.style.left=d.style.right=d.style.bottom=d.style.maxHeight=d.style.overflowY="";d.style.removeProperty("width");delete d.dataset.dir;d.onclick=null;
 fm.innerHTML=`<h3 style="margin-top:0">${title}</h3>${body}<p class="err" id="er" role="alert"></p><div class="bar" style="justify-content:flex-end;margin:6px 0 0">${o.back?'<button type="submit" class="btn g" value="back" formnovalidate>Revenir</button>':""}<button type="submit" class="btn g" value="x" formnovalidate>Annuler</button><button type="submit" class="btn" value="ok" id="okb">${o.label||"Enregistrer"}</button></div>`;
-fm.classList.remove("hx");if(!fm.querySelector(".ucx")){const x=document.createElement("button");x.type="button";x.className="ib dgx";x.setAttribute("aria-label","Fermer");x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';x.onclick=()=>d.close();fm.append(x);fm.classList.add("hx")}
+fm.classList.remove("hx");if(!fm.querySelector(".ucx")){const x=document.createElement("button");x.type="button";x.className="ib dgx popup-close";x.setAttribute("aria-label","Fermer");x.title="Fermer";x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';x.onclick=()=>d.close();fm.append(x);fm.classList.add("hx")}
 const showErr=(msg,focusEl)=>{const er=$("#er");if(er){er.textContent=msg;try{er.scrollIntoView({block:"nearest"})}catch(_){}}if(focusEl&&typeof focusEl.focus==="function"){try{focusEl.scrollIntoView({block:"center",behavior:"smooth"});focusEl.focus({preventScroll:true})}catch(_){}}};
 const validateDlg=()=>{let focusEl=null;const reqBad=[...fm.querySelectorAll("input[required]:not([data-num]):not(:disabled),textarea[required]:not(:disabled),select[required]:not(:disabled)")].map(i=>{if(String(i.value||"").trim()===""){focusEl=i;const lab=(i.closest("label")?.firstChild?.textContent||"Champ").trim();return lab+" : champ obligatoire."}return""}).find(Boolean);if(reqBad)return{msg:reqBad,el:focusEl};if(!fm.reportValidity())return{msg:"__html5__",el:null};const numBad=[...fm.querySelectorAll("[data-num]:not(:disabled)")].map(i=>{const v=unf(String(i.value||"").trim());const lab=(i.closest("label")?.firstChild?.textContent||"Champ").trim();if(v===""){if(i.hasAttribute("required")){focusEl=i;return lab+" : champ obligatoire."}return""}if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(v)||!isFinite(+v)){focusEl=i;return lab+" : nombre invalide."}const mn=i.getAttribute("min"),mx=i.getAttribute("max");if(mn!==null&&+v<+mn){focusEl=i;return`${lab} : minimum ${n(mn)}.`}if(mx!==null&&+v>+mx){focusEl=i;return`${lab} : maximum ${n(mx)}.`}return""}).find(Boolean);if(numBad)return{msg:numBad,el:focusEl};const m=o.chk&&o.chk(fdOf(fm));return m?{msg:m,el:null}:null};
 let busy=false;
@@ -6912,10 +6912,10 @@ function upos(c){const d=$("#dg"),b=$("#bu");d.classList.add("upop");if(c)d.clas
 addEventListener("resize",()=>uplace());if(window.visualViewport)window.visualViewport.addEventListener("resize",()=>uplace());try{let dgRaf=0;new ResizeObserver(()=>{if(dgRaf)return;dgRaf=requestAnimationFrame(()=>{dgRaf=0;uplace()})}).observe($("#dg"))}catch(e){}
 const GEAR_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
 function userCard(){const u=(S.users||[]).find(x=>x.name==CU)||{name:CU},rl=AUD_ROLE[u.role]||"Utilisateur";
-dlg(`<span class="uco"><span class="uav${u.avatar?" has-img":""}" aria-hidden="true">${userAvInner(u)}</span><span class="ucn"><b>${esc(CU)}</b><small>${esc(u.po||rl)}</small></span><button type="button" class="btn g s ibt" id="uedit" aria-label="Modifier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" class="ib ucx" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`,`<p class="mut uc-role">Rôle : <b>${rl}</b></p><div class="uc-acts"><button type="button" class="btn g s uc-set" id="uset" style="width:100%">${GEAR_SVG}<span>Paramètres du site</span></button></div>`,()=>{},{init:fm=>{upos("ucard");$("#uedit").onclick=()=>{$("#dg").close();userForm()};$("#uset").onclick=()=>{$("#dg").close();openSettings()}}})}
+dlg(`<span class="uco"><span class="uav${u.avatar?" has-img":""}" aria-hidden="true">${userAvInner(u)}</span><span class="ucn"><b>${esc(CU)}</b><small>${esc(u.po||rl)}</small></span><button type="button" class="btn g s ibt" id="uedit" aria-label="Modifier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button type="button" class="ib ucx popup-close" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>`,`<p class="mut uc-role">Rôle : <b>${rl}</b></p><div class="uc-acts"><button type="button" class="btn g s uc-set" id="uset" style="width:100%">${GEAR_SVG}<span>Paramètres du site</span></button></div>`,()=>{},{init:fm=>{upos("ucard");$("#uedit").onclick=()=>{$("#dg").close();userForm()};$("#uset").onclick=()=>{$("#dg").close();openSettings()}}})}
 function userForm(){S.users=S.users||[];const cu0=S.users.find(u=>u.name==CU)||{};const U=S.users.map(u=>u.name),sel=U.length?`<label>Utilisateur existant<select name="ex"><option value="">— Choisir —</option>${U.map(u=>`<option${u==CU?" selected":""}>${esc(u)}</option>`).join("")}</select></label><p class="mut" style="margin:4px 0">ou</p>`:"";
 let avVal=cu0.avatar||"";const setRow=`<div class="uprf-set"><div class="uprf-set-txt"><strong>Paramètres du site</strong><small>Apparence, navigation, en-tête, langue et sauvegarde</small></div><button type="button" class="btn g s uc-set" id="ufset">${GEAR_SVG}<span>Ouvrir</span></button></div>`;
-dlg(`<span class="uco"><span class="uav${avVal?" has-img":""}" id="uav-hd" aria-hidden="true">${userAvInner({avatar:avVal})}</span><span><b>Profil utilisateur</b><small>Nom, poste et rôle</small></span><button type="button" class="ib ucx" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`,`<p class="mut">Chaque enregistrement est signé du nom de l’utilisateur actif sur cet appareil et apparaît dans l’historique.</p>${sel}<label>${U.length?"Nouvel utilisateur":"Votre nom"}<input name="nm" maxlength="40" autocomplete="name"${U.length?"":" required"}></label><label>Poste<input name="po" maxlength="40" placeholder="Ex. Gérant, Assistant" value="${esc(cu0.po||"")}"></label><label>Rôle<select name="rl"><option value="">Par défaut</option><option value="admin">Administrateur</option><option value="user">Utilisateur</option><option value="gerant">Gérant</option><option value="magasinier">Magasinier</option><option value="analyste">Analyste (lecture seule)</option></select></label><p class="mut" style="margin:4px 0">Le rôle « Administrateur » permet de copier les détails de l’historique . Les droits de chaque rôle se règlent dans Fiabilité et équipe › Équipe et droits. Changer le rôle d’un utilisateur existant demande le code de sécurité.</p>`,r=>{const nm=(r.nm||"").trim(),nme=nm||r.ex||"";if(!nme)return;const rl=r.rl||"",po=(r.po||"").trim(),ex=S.users.find(u=>u.name.toLowerCase()==nme.toLowerCase()),
+dlg(`<span class="uco"><span class="uav${avVal?" has-img":""}" id="uav-hd" aria-hidden="true">${userAvInner({avatar:avVal})}</span><span><b>Profil utilisateur</b><small>Nom, poste et rôle</small></span><button type="button" class="ib ucx popup-close" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>`,`<p class="mut">Chaque enregistrement est signé du nom de l’utilisateur actif sur cet appareil et apparaît dans l’historique.</p>${sel}<label>${U.length?"Nouvel utilisateur":"Votre nom"}<input name="nm" maxlength="40" autocomplete="name"${U.length?"":" required"}></label><label>Poste<input name="po" maxlength="40" placeholder="Ex. Gérant, Assistant" value="${esc(cu0.po||"")}"></label><label>Rôle<select name="rl"><option value="">Par défaut</option><option value="admin">Administrateur</option><option value="user">Utilisateur</option><option value="gerant">Gérant</option><option value="magasinier">Magasinier</option><option value="analyste">Analyste (lecture seule)</option></select></label><p class="mut" style="margin:4px 0">Le rôle « Administrateur » permet de copier les détails de l’historique . Les droits de chaque rôle se règlent dans Fiabilité et équipe › Équipe et droits. Changer le rôle d’un utilisateur existant demande le code de sécurité.</p>`,r=>{const nm=(r.nm||"").trim(),nme=nm||r.ex||"";if(!nme)return;const rl=r.rl||"",po=(r.po||"").trim(),ex=S.users.find(u=>u.name.toLowerCase()==nme.toLowerCase()),
 fin=()=>{let u=S.users.find(x=>x.name.toLowerCase()==nme.toLowerCase());if(!u){u={id:nid(S.users),name:nme,role:rl||(S.users.length?"user":"admin")};S.users.push(u)}else if(rl&&u.role!=rl)u.role=rl;u.po=po;CU=u.name;try{localStorage.setItem(UK,CU)}catch(e){}save();userBtn();R()};
 if((ex&&rl&&ex.role!=rl)||(ex&&ex.role=="admin"&&ex.name!=CU)||(!ex&&S.users.length&&(rl||"user")=="admin"))secure(fin);else fin()},{label:"Valider",chk:fd=>(fd.get("nm")||"").trim()||fd.get("ex")?"":"Saisissez ou choisissez un nom.",init:fm=>{fm.insertAdjacentHTML("beforeend",setRow);upos();const E=fm.elements,po=E.po,hd=$("#uav-hd");const us=$("#ufset");if(us)us.onclick=()=>{$("#dg").close();openSettings()};const paintAv=()=>{if(hd){hd.classList.toggle("has-img",!!avVal);hd.innerHTML=userAvInner({avatar:avVal})}};po.dataset.auto=cu0.po?"1":"";if(E.ex)E.ex.onchange=()=>{const u=S.users.find(x=>x.name==E.ex.value);po.value=u&&u.po||"";po.dataset.auto="1";avVal=(u&&u.avatar)||"";paintAv()};E.nm.oninput=()=>{const t=E.nm.value.trim();if(t&&po.dataset.auto=="1"){po.value="";po.dataset.auto=""}const u=t?S.users.find(x=>x.name.toLowerCase()==t.toLowerCase()):(E.ex?S.users.find(x=>x.name==E.ex.value):null);avVal=(u&&u.avatar)||"";paintAv()};po.oninput=()=>{po.dataset.auto=""}}})}
 /* code de sécurité avant toute modification confirmée */
@@ -8406,7 +8406,7 @@ function focusWin(m){Object.values(WM).forEach(x=>x.el.classList.remove("act"));
 function closeWin(m){const w=WM[m];if(w){w.el.hidden=true;w.el.classList.remove("act")}if(typeof window.__syncHdrBtnStates==="function")window.__syncHdrBtnStates();if(typeof window.__syncScrollLock==="function")window.__syncScrollLock()}
 function placeWin(el){const n=Object.values(WM).filter(x=>!x.el.hidden&&x.el!==el).length,{vw,vh}=winVp(),mob=vw<900,m=el.dataset.m,w=mob?Math.max(280,vw-16):Math.max(340,Math.min(m=="s"?640:680,vw-32)),h=mob?Math.max(240,vh-24):Math.max(260,Math.min(m=="s"?540:620,vh-48)),off=(n%5)*22,l=mob?8:Math.max(12,Math.min(vw-w-12,Math.round((vw-w)/2)+off)),t=mob?12:Math.max(12,Math.min(vh-h-12,Math.round((vh-h)/2)-12+off));Object.assign(el.style,{left:l+"px",top:t+"px",width:w+"px",height:h+"px"});fitWin(el)}
 function getWin(m){if(WM[m])return WM[m];const el=document.createElement("section");el.className="win";el.hidden=true;el.tabIndex=-1;el.dataset.m=m;el.setAttribute("role","dialog");el.setAttribute("aria-label",WT[m]);
-el.innerHTML=`<div class="pt"><b>${WT[m]}</b><input class="wq" type="search" autocomplete="off" aria-label="Filtrer" ${WP[m]?`placeholder="${WP[m]}"`:"hidden"}><span class="wsp"></span><button type="button" class="wb" data-w="float" aria-label="Mode flottant" title="Mode flottant"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="2"/><path d="M8 8V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/></svg></button><button type="button" class="wb" data-w="max" aria-label="Plein écran">⤢</button><button type="button" class="wb" data-w="x" aria-label="Fermer">✕</button></div><div class="pb"></div>`+["n","s","e","w","ne","nw","se","sw"].map(d=>`<i class="rz rz-${d}" data-d="${d}"></i>`).join("");
+el.innerHTML=`<div class="pt"><b>${WT[m]}</b><input class="wq" type="search" autocomplete="off" aria-label="Filtrer" ${WP[m]?`placeholder="${WP[m]}"`:"hidden"}><span class="wsp"></span><button type="button" class="wb" data-w="float" aria-label="Mode flottant" title="Mode flottant"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="13" height="13" rx="2"/><path d="M8 8V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/></svg></button><button type="button" class="wb" data-w="max" aria-label="Plein écran">⤢</button><button type="button" class="wb popup-close" data-w="x" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="pb"></div>`+["n","s","e","w","ne","nw","se","sw"].map(d=>`<i class="rz rz-${d}" data-d="${d}"></i>`).join("");
 document.body.append(el);const w=WM[m]={el,b:el.querySelector(".pb"),q:el.querySelector(".wq")},pt=el.querySelector(".pt"),mx=el.querySelector("[data-w=max]");
 w.q.oninput=()=>fillPn(m);el.addEventListener("pointerdown",()=>focusWin(m),true);el.addEventListener("keydown",e=>{if(e.key=="Escape"){e.stopPropagation();closeWin(m)}});
 el.querySelector("[data-w=x]").onclick=()=>closeWin(m);{const fb=el.querySelector("[data-w=float]");if(fb)fb.onclick=()=>{floatWin(el);w.q.focus()}}
@@ -9641,7 +9641,7 @@ document.addEventListener("mouseout",e=>{if(e.target.closest&&e.target.closest(s
   tip.innerHTML=
     '<div class="gl-tip-hd">'+
       '<strong class="gl-tip-t"></strong>'+
-      '<button type="button" class="gl-tip-x" aria-label="Fermer l’infobulle">✕</button>'+
+      '<button type="button" class="gl-tip-x popup-close popup-close--sm" aria-label="Fermer l’infobulle" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'+
     '</div>'+
     '<p class="gl-tip-d"></p>'+
     '<div class="gl-tip-ft">'+
@@ -10391,8 +10391,8 @@ html body .nvg.fr:not(.drag) button{cursor:grab}
 html body .nvg.nvp:not(.fr) button{cursor:pointer}
 @media(prefers-reduced-motion:reduce){html body .nvg.nvf{transition:none}}
 /* « Modifier la couleur de tout type de bouton » : couvre tous les types de boutons (.btn, .btn.g, .btn.d, .ib, .sp, .chip, .gfp, .gft, .seg, .saas-tabs, sidebar, mobile nav, dialogs, #nvg) */
-html[data-nvall="1"] :is(button,.btn,.btn.g,.btn.s,.btn.d,.btn.pay,.btn.ibt,.ib,.sp,.chip,.gfp,.gft,.oxb,.vwr,.nvb,#sbtog,main#m .btn,main#m .btn.g,main#m .btn.d,.win .btn,.win .btn.g,.win .btn.d,dialog .btn,dialog .btn.g,dialog .btn.d,main#m .seg button,.win .seg button,.saas-tabs button,.vwm button,.vwc button,.vwf button,#nav.tsb .tsb-item,#nav.tsb .tsb-col-btn,#nav.tsb .tsb-help-btn,#nav.tsb .tsb-help-rail-btn,.tsb-mob-nav .tsb-mob-tab,.tsb-pop .tsb-pop-item,#stwin .st-tabs button):not(.swatch,.sbd,.rdc,.lkc,.me,.gwb,.tsb-grp-btn,.rg-tickbtn,.saas-tre-alert-item,.saas-lot-btn,.nav-stk-al,.gl-tip-x,.gl-tip-more,:disabled,[aria-disabled=true],[aria-selected=true],[aria-pressed=true],[aria-checked=true],[aria-current],[aria-expanded=true],.is-active,.on,.st,.nvg button){background:var(--abtn-bg)!important;color:var(--abtn-fg)!important;border-color:var(--abtn-bd,var(--abtn-bg))!important;box-shadow:none!important;filter:none!important}
-html[data-nvall="1"] :is(button,.btn,.btn.g,.btn.s,.btn.d,.btn.pay,.btn.ibt,.ib,.sp,.chip,.gfp,.gft,.oxb,.vwr,.nvb,#sbtog,main#m .btn,main#m .btn.g,main#m .btn.d,.win .btn,.win .btn.g,.win .btn.d,dialog .btn,dialog .btn.g,dialog .btn.d,main#m .seg button,.win .seg button,.saas-tabs button,.vwm button,.vwc button,.vwf button,#nav.tsb .tsb-item,#nav.tsb .tsb-col-btn,#nav.tsb .tsb-help-btn,#nav.tsb .tsb-help-rail-btn,.tsb-mob-nav .tsb-mob-tab,.tsb-pop .tsb-pop-item,#stwin .st-tabs button):not(.swatch,.sbd,.rdc,.lkc,.me,.gwb,.tsb-grp-btn,.rg-tickbtn,.saas-tre-alert-item,.saas-lot-btn,.nav-stk-al,.gl-tip-x,.gl-tip-more,:disabled,[aria-disabled=true],[aria-selected=true],[aria-pressed=true],[aria-checked=true],[aria-current],[aria-expanded=true],.is-active,.on,.st,.nvg button):hover{background:var(--abtn-hv)!important;color:var(--abtn-fg)!important;border-color:var(--abtn-hv)!important;filter:none!important}
+html[data-nvall="1"] :is(button,.btn,.btn.g,.btn.s,.btn.d,.btn.pay,.btn.ibt,.ib,.sp,.chip,.gfp,.gft,.oxb,.vwr,.nvb,#sbtog,main#m .btn,main#m .btn.g,main#m .btn.d,.win .btn,.win .btn.g,.win .btn.d,dialog .btn,dialog .btn.g,dialog .btn.d,main#m .seg button,.win .seg button,.saas-tabs button,.vwm button,.vwc button,.vwf button,#nav.tsb .tsb-item,#nav.tsb .tsb-col-btn,#nav.tsb .tsb-help-btn,#nav.tsb .tsb-help-rail-btn,.tsb-mob-nav .tsb-mob-tab,.tsb-pop .tsb-pop-item,#stwin .st-tabs button):not(.swatch,.sbd,.rdc,.lkc,.me,.gwb,.tsb-grp-btn,.rg-tickbtn,.saas-tre-alert-item,.saas-lot-btn,.nav-stk-al,.gl-tip-x,.gl-tip-more,.popup-close,.tsb-drawer-close,:disabled,[aria-disabled=true],[aria-selected=true],[aria-pressed=true],[aria-checked=true],[aria-current],[aria-expanded=true],.is-active,.on,.st,.nvg button){background:var(--abtn-bg)!important;color:var(--abtn-fg)!important;border-color:var(--abtn-bd,var(--abtn-bg))!important;box-shadow:none!important;filter:none!important}
+html[data-nvall="1"] :is(button,.btn,.btn.g,.btn.s,.btn.d,.btn.pay,.btn.ibt,.ib,.sp,.chip,.gfp,.gft,.oxb,.vwr,.nvb,#sbtog,main#m .btn,main#m .btn.g,main#m .btn.d,.win .btn,.win .btn.g,.win .btn.d,dialog .btn,dialog .btn.g,dialog .btn.d,main#m .seg button,.win .seg button,.saas-tabs button,.vwm button,.vwc button,.vwf button,#nav.tsb .tsb-item,#nav.tsb .tsb-col-btn,#nav.tsb .tsb-help-btn,#nav.tsb .tsb-help-rail-btn,.tsb-mob-nav .tsb-mob-tab,.tsb-pop .tsb-pop-item,#stwin .st-tabs button):not(.swatch,.sbd,.rdc,.lkc,.me,.gwb,.tsb-grp-btn,.rg-tickbtn,.saas-tre-alert-item,.saas-lot-btn,.nav-stk-al,.gl-tip-x,.gl-tip-more,.popup-close,.tsb-drawer-close,:disabled,[aria-disabled=true],[aria-selected=true],[aria-pressed=true],[aria-checked=true],[aria-current],[aria-expanded=true],.is-active,.on,.st,.nvg button):hover{background:var(--abtn-hv)!important;color:var(--abtn-fg)!important;border-color:var(--abtn-hv)!important;filter:none!important}
 html[data-nvall="1"] :is(button,.btn,.chip,.gfp,main#m .seg button,.win .seg button,.saas-tabs button,.vwm button,.vwc button,.vwf button,#nav.tsb .tsb-item,.tsb-mob-tab,.tsb-pop .tsb-pop-item,#stwin .st-tabs button,#app-hd .ib,#app-hd .sp):is([aria-selected=true],[aria-pressed=true],[aria-checked=true],[aria-current],[aria-expanded=true],.is-active,.on):not(.swatch,.sbd,.rdc,.lkc,.tsb-grp-btn,.rg-tickbtn,:disabled,[aria-disabled=true],.nvg button){background:var(--abtn-act)!important;color:var(--abtn-act-fg)!important;border-color:var(--abtn-act)!important}
 html[data-nvall="1"][data-nvx="0"] .nvg{--k-bg:color-mix(in srgb,var(--abtn-bg) var(--nvg-bgo-pct,100%),transparent);--k-fg:var(--abtn-fg);--k-bgh:color-mix(in srgb,var(--abtn-hv) calc(min(100%,var(--nvg-bgo,1)*100% + 12%)),transparent);--k-fgh:var(--abtn-fg);--k-bga:color-mix(in srgb,var(--abtn-act) calc(min(100%,var(--nvg-bgo,1)*100% + 20%)),transparent);--k-fga:var(--abtn-act-fg);--k-bd:var(--abtn-bd,var(--abtn-bg))}
 html[data-nvall="1"][data-nvx="0"][data-nvbgo-low="1"] .nvg{--k-fg:var(--ink)}
@@ -20656,6 +20656,276 @@ dialog {
     transition: none !important;
   }
 }
+
+/* === Unified Popup Close Button System === */
+.popup-close,
+#dg .dg-head > .dgx.popup-close,
+#dg:not(.upop):not(.pn):not(.adlg) #fm > .dgx.popup-close,
+#dg.ppdg .ppdg-hd .dgx.popup-close,
+#dg.upop .uco .ucx.popup-close,
+#ad.adlg .adh .adx.popup-close,
+.win .pt .wb.popup-close[data-w="x"],
+#lot-float-win .pt .wb.popup-close[data-w="x"],
+#stwin .stw-h #stwx.popup-close {
+  box-sizing: border-box;
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, var(--ln));
+  background: color-mix(in srgb, var(--ink) 4.5%, var(--dlg, var(--sf)));
+  color: var(--mut);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent), inset 0 1px 0 color-mix(in srgb, #ffffff 42%, transparent);
+  cursor: pointer;
+  line-height: 1;
+  transition:
+    background-color .16s cubic-bezier(.2,.8,.2,1),
+    border-color .16s cubic-bezier(.2,.8,.2,1),
+    color .16s cubic-bezier(.2,.8,.2,1),
+    box-shadow .16s cubic-bezier(.2,.8,.2,1),
+    transform .12s cubic-bezier(.2,.8,.2,1);
+}
+#dg .dg-head > .dgx.popup-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  margin: 0;
+}
+#dg:not(.upop):not(.pn):not(.adlg) #fm > .dgx.popup-close {
+  top: -2px;
+  right: 0;
+}
+#dg.ppdg .ppdg-hd .dgx.popup-close,
+#dg.upop .uco .ucx.popup-close,
+#ad.adlg .adh .adx.popup-close,
+.win .pt .wb.popup-close[data-w="x"],
+#lot-float-win .pt .wb.popup-close[data-w="x"],
+#stwin .stw-h #stwx.popup-close {
+  position: relative;
+}
+#dg.upop .uco .ucx.popup-close,
+#ad.adlg .adh .adx.popup-close {
+  margin-left: auto;
+}
+#dg.upop .uco .btn + .ucx.popup-close {
+  margin-left: 0;
+}
+.win .pt .wb.popup-close[data-w="x"],
+#lot-float-win .pt .wb.popup-close[data-w="x"],
+#stwin .stw-h #stwx.popup-close {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 9px;
+}
+#gl-tip .gl-tip-x.popup-close,
+#fx-add-pop .fxp-x.popup-close {
+  box-sizing: border-box;
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  min-height: 26px;
+  margin: 0;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, var(--ln));
+  background: color-mix(in srgb, var(--ink) 4.5%, var(--dlg, var(--sf)));
+  color: var(--mut);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent);
+  cursor: pointer;
+  line-height: 1;
+  transition:
+    background-color .15s cubic-bezier(.2,.8,.2,1),
+    border-color .15s cubic-bezier(.2,.8,.2,1),
+    color .15s cubic-bezier(.2,.8,.2,1),
+    box-shadow .15s cubic-bezier(.2,.8,.2,1),
+    transform .12s cubic-bezier(.2,.8,.2,1);
+}
+#fx-add-pop .fxp-x.popup-close {
+  margin: -1px -1px 0 0;
+}
+.popup-close svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: transform .18s cubic-bezier(.2,.8,.2,1);
+}
+.popup-close.popup-close--sm svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.2;
+}
+:root[data-t="d"] .popup-close,
+:root[data-t="d"] #dg .dg-head > .dgx.popup-close,
+:root[data-t="d"] #dg.ppdg .ppdg-hd .dgx.popup-close,
+:root[data-t="d"] #dg.upop .uco .ucx.popup-close,
+:root[data-t="d"] #ad.adlg .adh .adx.popup-close,
+:root[data-t="d"] .win .pt .wb.popup-close[data-w="x"],
+:root[data-t="d"] #stwin .stw-h #stwx.popup-close,
+:root[data-t="d"] #fx-add-pop .fxp-x.popup-close,
+:root[data-t="d"] #gl-tip .gl-tip-x.popup-close,
+#gl-tip[data-theme="dark"] .gl-tip-x.popup-close {
+  border-color: color-mix(in srgb, var(--ink) 16%, var(--ln));
+  background: color-mix(in srgb, var(--ink) 6.5%, var(--dlg, var(--sf)));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-t="l"]) .popup-close,
+  :root:not([data-t="l"]) #dg .dg-head > .dgx.popup-close,
+  :root:not([data-t="l"]) #dg.ppdg .ppdg-hd .dgx.popup-close,
+  :root:not([data-t="l"]) #dg.upop .uco .ucx.popup-close,
+  :root:not([data-t="l"]) #ad.adlg .adh .adx.popup-close,
+  :root:not([data-t="l"]) .win .pt .wb.popup-close[data-w="x"],
+  :root:not([data-t="l"]) #stwin .stw-h #stwx.popup-close,
+  :root:not([data-t="l"]) #fx-add-pop .fxp-x.popup-close,
+  :root:not([data-t="l"]) #gl-tip .gl-tip-x.popup-close {
+    border-color: color-mix(in srgb, var(--ink) 16%, var(--ln));
+    background: color-mix(in srgb, var(--ink) 6.5%, var(--dlg, var(--sf)));
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+}
+.popup-close:hover,
+#dg .dg-head > .dgx.popup-close:hover,
+#dg:not(.upop):not(.pn):not(.adlg) #fm > .dgx.popup-close:hover,
+#dg.ppdg .ppdg-hd .dgx.popup-close:hover,
+#dg.upop .uco .ucx.popup-close:hover,
+#ad.adlg .adh .adx.popup-close:hover,
+.win .pt .wb.popup-close[data-w="x"]:hover,
+#lot-float-win .pt .wb.popup-close[data-w="x"]:hover,
+#stwin .stw-h #stwx.popup-close:hover,
+#gl-tip .gl-tip-x.popup-close:hover,
+#fx-add-pop .fxp-x.popup-close:hover {
+  background: color-mix(in srgb, var(--no, #dc2626) 11%, var(--dlg, var(--sf)));
+  border-color: color-mix(in srgb, var(--no, #dc2626) 34%, var(--ln));
+  color: var(--no, #dc2626);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--no, #dc2626) 14%, transparent);
+  transform: none;
+}
+.popup-close:hover svg {
+  transform: scale(1.08);
+}
+.popup-close:active,
+#dg .dg-head > .dgx.popup-close:active,
+#dg.ppdg .ppdg-hd .dgx.popup-close:active,
+#dg.upop .uco .ucx.popup-close:active,
+#ad.adlg .adh .adx.popup-close:active,
+.win .pt .wb.popup-close[data-w="x"]:active,
+#lot-float-win .pt .wb.popup-close[data-w="x"]:active,
+#stwin .stw-h #stwx.popup-close:active,
+#gl-tip .gl-tip-x.popup-close:active,
+#fx-add-pop .fxp-x.popup-close:active {
+  background: color-mix(in srgb, var(--no, #dc2626) 17%, var(--dlg, var(--sf)));
+  border-color: color-mix(in srgb, var(--no, #dc2626) 44%, var(--ln));
+  color: var(--no, #dc2626);
+  transform: scale(.92);
+}
+.popup-close:focus-visible,
+#gl-tip .gl-tip-x.popup-close:focus-visible,
+#fx-add-pop .fxp-x.popup-close:focus-visible {
+  outline: 2px solid var(--p);
+  outline-offset: 2px;
+}
+#nav.tsb .tsb-drawer-close {
+  position: relative !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--tsb-ctrl-bd) !important;
+  background: var(--tsb-ctrl-bg) !important;
+  color: var(--tsb-fg) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .12) !important;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .12s ease !important;
+}
+#nav.tsb .tsb-drawer-close svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke-width: 2.15 !important;
+  color: currentColor !important;
+}
+#nav.tsb .tsb-drawer-close:hover {
+  background: color-mix(in srgb, var(--no, #dc2626) 16%, var(--tsb-ctrl-bg)) !important;
+  border-color: color-mix(in srgb, var(--no, #dc2626) 42%, var(--tsb-ctrl-bd)) !important;
+  color: var(--no, #dc2626) !important;
+}
+#nav.tsb .tsb-drawer-close:active {
+  transform: scale(.92) !important;
+}
+#nav.tsb .tsb-drawer-close::before,
+.popup-close.popup-close--sm::before,
+.win .pt .wb.popup-close[data-w="x"]::before,
+#stwin .stw-h #stwx.popup-close::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+@media (max-width: 560px) {
+  #dg .dg-head > .dgx.popup-close {
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+  }
+  #dg.ppdg .ppdg-hd .dgx.popup-close,
+  #dg.upop .uco .ucx.popup-close,
+  #ad.adlg .adh .adx.popup-close {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+  }
+  #gl-tip .gl-tip-x.popup-close,
+  #fx-add-pop .fxp-x.popup-close {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 8px;
+  }
+}
+@media (pointer: coarse) {
+  #gl-tip .gl-tip-x.popup-close,
+  #fx-add-pop .fxp-x.popup-close {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .popup-close,
+  .popup-close svg,
+  #nav.tsb .tsb-drawer-close {
+    transition: none !important;
+  }
+  .popup-close:hover svg,
+  .popup-close:active,
+  #nav.tsb .tsb-drawer-close:active {
+    transform: none !important;
+  }
+}
 </style>
 
 <script id="saas-ui-js">
@@ -29673,7 +29943,7 @@ dialog {
             (cfg.sub ? '<span class="fxp-hd-sub">' + esc(cfg.sub) + '</span>' : '') +
             '<div class="step-carry is-compact">' + carryReportHtmlParts(cfg.slotCarry) + '</div>' +
           '</div>' +
-          '<button type="button" class="fxp-x" data-fx-close aria-label="Fermer" title="Fermer">×</button>' +
+          '<button type="button" class="fxp-x popup-close popup-close--sm" data-fx-close aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
         '</div>' +
         rowsHtml
       );
@@ -30825,7 +31095,7 @@ dialog {
         '<b>Fiche lot</b>' +
         '<span class="wsp"></span>' +
         '<button type="button" class="wb" data-w="max" aria-label="Plein écran">⤢</button>' +
-        '<button type="button" class="wb" data-w="x" aria-label="Fermer">✕</button>' +
+        '<button type="button" class="wb popup-close" data-w="x" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
       '</div>' +
       '<div class="pb"></div>' +
       ["n", "s", "e", "w", "ne", "nw", "se", "sw"].map(d => '<i class="rz rz-' + d + '" data-d="' + d + '"></i>').join("");
