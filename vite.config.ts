@@ -30,6 +30,51 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'generate-sw-precache',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) return;
+          const distDir = path.resolve(rootDir, 'dist');
+          if (!fs.existsSync(distDir)) return;
+          const urls = new Set<string>([
+            '/',
+            '/index.html',
+            '/manifest.webmanifest',
+            '/icon.svg',
+            '/icons/icon-192.png',
+            '/icons/icon-512.png',
+            '/icons/icon-maskable-512.png',
+            '/icons/apple-touch-icon.png',
+          ]);
+          const walk = (dir: string) => {
+            for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) {
+                walk(full);
+              } else {
+                const rel = '/' + path.relative(distDir, full).replace(/\\/g, '/');
+                if (rel !== '/sw.js' && rel !== '/sw-precache.json') {
+                  urls.add(rel);
+                }
+              }
+            }
+          };
+          walk(distDir);
+          fs.writeFileSync(
+            path.join(distDir, 'sw-precache.json'),
+            JSON.stringify(Array.from(urls), null, 2),
+          );
+          const swPath = path.join(distDir, 'sw.js');
+          if (fs.existsSync(swPath)) {
+            const stamp = Date.now().toString(36);
+            const swSrc = fs.readFileSync(swPath, 'utf8')
+              .replace(/const SW_VERSION = "[^"]+";/, `const SW_VERSION = "gge-sw-${stamp}";`)
+              .replace(/const SHELL_CACHE = "[^"]+";/, `const SHELL_CACHE = "gge-shell-${stamp}";`);
+            fs.writeFileSync(swPath, swSrc);
+          }
+        },
+      },
     ],
     resolve: {
       alias: {

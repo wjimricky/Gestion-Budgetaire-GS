@@ -31,11 +31,19 @@ export interface PurchasePriceSeries {
   points: PurchasePricePoint[];
 }
 
+export interface PurchasePriceAlertThresholds {
+  refPrice?: number;
+  minPrice?: number;
+  maxPrice?: number;
+  marketPrice?: number;
+}
+
 export interface PurchasePriceChartOptions {
   formatAr?: (value: number) => string;
   formatKg?: (value: number) => string;
   formatCompactAr?: (value: number) => string;
   emptyText?: string;
+  alertRule?: PurchasePriceAlertThresholds | null;
 }
 
 const SERIES_PALETTE = [
@@ -254,8 +262,14 @@ function PurchasePriceChartView({
           maximumFractionDigits: 1,
         })} % vs début`;
 
-  const rawMin = Math.min(...allActive.map((p) => p.avgPrice));
-  const rawMax = Math.max(...allActive.map((p) => p.avgPrice));
+  const rule = !isMulti && options.alertRule ? options.alertRule : null;
+  const thresholdVals = rule
+    ? [rule.minPrice, rule.maxPrice, rule.refPrice, rule.marketPrice].filter(
+        (v): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0,
+      )
+    : [];
+  const rawMin = Math.min(...allActive.map((p) => p.avgPrice), ...thresholdVals);
+  const rawMax = Math.max(...allActive.map((p) => p.avgPrice), ...thresholdVals);
   const span = Math.max(100, rawMax - rawMin);
   const yMin = Math.max(0, Math.floor((rawMin - span * 0.25) / 50) * 50);
   const yMax = Math.ceil((rawMax + span * 0.2) / 50) * 50 || yMin + 500;
@@ -398,6 +412,51 @@ function PurchasePriceChartView({
                     : `Moy. ${formatPriceKg(weightedAvg)}`,
                   position: 'insideTopRight',
                   fill: 'var(--mut, #64748b)',
+                  fontSize: isMobile ? 10 : 11,
+                  fontWeight: 600,
+                }}
+              />
+            )}
+            {rule && rule.maxPrice && rule.maxPrice > 0 && (
+              <ReferenceLine
+                y={Math.round(rule.maxPrice)}
+                stroke="var(--no, #dc2626)"
+                strokeDasharray="5 4"
+                strokeWidth={1.5}
+                label={{
+                  value: `Plafond ${formatCompactAr(rule.maxPrice)}/kg`,
+                  position: 'insideTopLeft',
+                  fill: 'var(--no, #dc2626)',
+                  fontSize: isMobile ? 10 : 11,
+                  fontWeight: 600,
+                }}
+              />
+            )}
+            {rule && rule.minPrice && rule.minPrice > 0 && (
+              <ReferenceLine
+                y={Math.round(rule.minPrice)}
+                stroke="var(--ok, #16a34a)"
+                strokeDasharray="5 4"
+                strokeWidth={1.5}
+                label={{
+                  value: `Plancher ${formatCompactAr(rule.minPrice)}/kg`,
+                  position: 'insideBottomLeft',
+                  fill: 'var(--ok, #16a34a)',
+                  fontSize: isMobile ? 10 : 11,
+                  fontWeight: 600,
+                }}
+              />
+            )}
+            {rule && rule.refPrice && rule.refPrice > 0 && (
+              <ReferenceLine
+                y={Math.round(rule.refPrice)}
+                stroke="var(--wa, #d97706)"
+                strokeDasharray="3 3"
+                strokeWidth={1.5}
+                label={{
+                  value: `Réf. ${formatCompactAr(rule.refPrice)}/kg`,
+                  position: 'insideBottomRight',
+                  fill: 'var(--wa, #d97706)',
                   fontSize: isMobile ? 10 : 11,
                   fontWeight: 600,
                 }}

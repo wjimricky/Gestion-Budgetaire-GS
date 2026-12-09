@@ -35,6 +35,11 @@ import {
   type LotCostBreakdownData,
   type LotCostBreakdownOptions,
 } from './charts/LotCostBreakdownRechart.tsx';
+import {
+  renderBfrLineChart,
+  type BfrLineChartOptions,
+  type BfrMonthPoint,
+} from './charts/BfrLineRechart.tsx';
 
 declare global {
   interface Window {
@@ -73,6 +78,11 @@ declare global {
       data: LotCostBreakdownData | null,
       options?: LotCostBreakdownOptions,
     ) => void;
+    renderBfrLineChart?: (
+      container: HTMLElement | null,
+      points: BfrMonthPoint[],
+      options?: BfrLineChartOptions,
+    ) => void;
     __onD3PieReady?: () => void;
     __onD3MarginReady?: () => void;
     __onD3ProdPriceReady?: () => void;
@@ -80,6 +90,7 @@ declare global {
     __onDailyRevAreaReady?: () => void;
     __onTreasuryChartReady?: () => void;
     __onLotCostChartReady?: () => void;
+    __onBfrChartReady?: () => void;
   }
 }
 
@@ -90,6 +101,7 @@ window.renderBudgetStackedChart = renderBudgetStackedChart;
 window.renderDailyRevenueAreaChart = renderDailyRevenueAreaChart;
 window.renderTreasuryStackedChart = renderTreasuryStackedChart;
 window.renderLotCostBreakdownChart = renderLotCostBreakdownChart;
+window.renderBfrLineChart = renderBfrLineChart;
 if (typeof window.__onD3PieReady === 'function') {
   window.__onD3PieReady();
 }
@@ -110,6 +122,9 @@ if (typeof window.__onTreasuryChartReady === 'function') {
 }
 if (typeof window.__onLotCostChartReady === 'function') {
   window.__onLotCostChartReady();
+}
+if (typeof window.__onBfrChartReady === 'function') {
+  window.__onBfrChartReady();
 }
 
 const rootEl = document.getElementById('root');
