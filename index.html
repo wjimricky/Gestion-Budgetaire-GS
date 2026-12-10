@@ -3897,7 +3897,7 @@ window.addEventListener("resize",top_);matchMedia("(prefers-color-scheme:dark)")
 matchMedia("(max-width:899px)").addEventListener?.("change",()=>{apply();if(WN&&!WN.hidden)render()});
 new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:["data-t"]});
 /* ---------- traductions du panneau (clé = texte français) ---------- */
-const TR={"Paramètres du site":["Fanamboarana ny tranokala","Site settings"],"Apparence":["Endrika","Appearance"],"Typographie":["Fanoratana","Typography"],"Cartes et bordures":["Karatra sy sisiny","Cards and borders"],"Listes et densité":["Lisitra sy hakitroky","Lists and density"],"En-tête et navigation":["Loha-pejy sy fitetezana","Header and navigation"],"Contraste et accessibilité":["Fanoherana sy fidirana","Contrast and accessibility"],"Notifications et badges":["Fampandrenesana sy famantarana","Notifications and badges"],"Préférences régionales":["Safidy isam-paritra","Regional preferences"],"Réinitialiser":["Averina","Reset"],"Enregistrer":["Tehirizo","Save"],"Les modifications sont appliquées automatiquement.":["Ampiharina ho azy ny fanovana.","Changes are applied automatically."],"Fermer":["Hidio","Close"],
+const TR={"Paramètres du site":["Fanamboarana ny tranokala","Site settings"],"Rechercher dans les paramètres":["Hitady ao amin’ny fanamboarana","Search settings"],"Aucun paramètre trouvé":["Tsy nahitana fanamboarana","No matching setting"],"Apparence":["Endrika","Appearance"],"Typographie":["Fanoratana","Typography"],"Cartes et bordures":["Karatra sy sisiny","Cards and borders"],"Listes et densité":["Lisitra sy hakitroky","Lists and density"],"En-tête et navigation":["Loha-pejy sy fitetezana","Header and navigation"],"Contraste et accessibilité":["Fanoherana sy fidirana","Contrast and accessibility"],"Notification, son et Badges":["Fampandrenesana, feo sy famantarana","Notifications, Sound & Badges"],"Toasts et alertes":["Toasts sy fampandrenesana","Toasts & alerts"],"Alerte critique":["Fampitandremana maika","Critical alert"],"Préférences régionales":["Safidy isam-paritra","Regional preferences"],"Réinitialiser":["Averina","Reset"],"Enregistrer":["Tehirizo","Save"],"Les modifications sont appliquées automatiquement.":["Ampiharina ho azy ny fanovana.","Changes are applied automatically."],"Fermer":["Hidio","Close"],
 "Couleur principale":["Loko lehibe","Main color"],"Couleur d’accent":["Loko fanampiny","Accent color"],"Taille de la police":["Habe ny soratra","Font size"],"Police de l’interface":["Karazan-tsoratra","Interface font"],"Police des titres":["Soratra ho an’ny lohateny","Heading font"],"Même police que le texte":["Mitovy amin’ny soratra","Same font as text"],"Police actuelle de l’application":["Soratra amin’izao","Current app font"],"Graisse du texte":["Hatevin’ny soratra","Text weight"],"Normal":["Mahazatra","Normal"],"Moyen":["Antonony","Medium"],"Semi-gras":["Matevina kely","Semi-bold"],"Gras":["Matevina","Bold"],"Hauteur de ligne":["Haavon’ny andalana","Line height"],"Espacement des lettres":["Elanelan’ny litera","Letter spacing"],"Aperçu de la typographie":["Topimaso ny soratra","Typography preview"],"Titre d’exemple":["Lohateny ohatra","Sample title"],"Ceci est un paragraphe d’exemple pour juger la lisibilité du texte.":["Ity dia fehintsoratra ohatra hijerena ny fahazavan’ny soratra.","This is a sample paragraph to judge text readability."],"Bouton":["Bokotra","Button"],"Premier élément":["Zavatra voalohany","First item"],"Deuxième élément":["Zavatra faharoa","Second item"],"Troisième élément":["Zavatra fahatelo","Third item"],
 "Rayon des coins":["Fiolahan’ny zoro","Corner radius"],"Épaisseur de bordure":["Hateviky ny sisiny","Border width"],"Couleur de bordure":["Loko sisiny","Border color"],"Style de bordure":["Karazan-tsisiny","Border style"],"Aucune":["Tsy misy","None"],"Pleine":["Feno","Solid"],"Pointillée":["Teboka","Dotted"],"Tirets":["Tsipika","Dashed"],"Ombre":["Aloka","Shadow"],"Par défaut":["Mahazatra","Default"],"Légère":["Maivana","Light"],"Moyenne":["Antonony","Medium"],"Forte":["Mahery","Strong"],"Personnalisée":["Manokana","Custom"],"Couleur de l’ombre":["Loko aloka","Shadow color"],"Opacité de l’ombre":["Fahamaintsiny aloka","Shadow opacity"],"Fond des cartes":["Fototry ny karatra","Card background"],"Fond transparent":["Fototra mangarahara","Transparent background"],"Espacement interne des cartes":["Elanelana anatin’ny karatra","Card inner padding"],"Carte d’exemple":["Karatra ohatra","Sample card"],"Un texte dans la carte.":["Soratra ao anaty karatra.","Text inside the card."],
 "Style de liste":["Karazan-lisitra","List style"],"Compacte":["Mifatotra","Compact"],"Spacieuse":["Malalaka","Spacious"],"Espacement entre les éléments":["Elanelana eo amin’ny zavatra","Item spacing"],"Espacement interne des éléments":["Elanelana anatiny","Item padding"],"Séparateurs affichés":["Aseho ny sisintany","Show separators"],"Couleur des séparateurs":["Loko sisintany","Separator color"],"Puces":["Tondro","Bullets"],"Point":["Teboka","Dot"],"Flèche":["Zana-tondro","Arrow"],"Taille des éléments":["Habeny","Item size"],"Liée à la police":["Mifamatotra amin’ny soratra","Linked to font"],"Réglable":["Azo ovaina","Adjustable"],"Taille (%)":["Habe (%)","Size (%)"],"Densité de l’interface":["Hakitroky","Interface density"],"Confortable":["Mahazo aina","Comfortable"],"Espacement global":["Elanelana ankapobeny","Global spacing"],"Rayon global":["Fiolahana ankapobeny","Global radius"],"Taille des boutons":["Habeny bokotra","Button size"],"Petite":["Kely","Small"],"Grande":["Lehibe","Large"],"Espacement des champs":["Elanelan’ny saha","Field spacing"],
@@ -4209,7 +4209,7 @@ function sbCSS(p){posFix(p);const B=p.sbd=="bottom",R=p.sbd=="right",TP=p.sbd=="
 {const X={"Position de la sidebar":["Toeran’ny sidebar","Sidebar position"],"Hauteur de la navigation":["Haavon’ny fandehanana","Navigation height"],"Largeur de la navigation":["Sakan’ny fandehanana","Navigation width"],"Taille du texte de la navigation":["Habeny soratra fandehanana","Navigation text size"],"Navigation du bas":["Fandehanana any ambany","Bottom navigation"],"En haut de l’écran":["Eo an-tampon’ny efijery","At the top of the screen"],"Aperçu en direct":["Topimaso mivantana","Live preview"],"Couleurs et thème de l’interface.":["Couleurs et thème de l’interface.","Interface colors and theme."],"Police, taille et lisibilité du texte.":["Police, taille et lisibilité du texte.","Font, size and text readability."],"Coins, bordures et ombres des cartes.":["Coins, bordures et ombres des cartes.","Card corners, borders and shadows."],"Listes, densité et tableaux de l’application.":["Listes, densité et tableaux de l’application.","App lists, density and tables."],"En-tête, barre de navigation et sidebar.":["En-tête, barre de navigation et sidebar.","Header, navigation bar and sidebar."],"Contraste, focus et accessibilité.":["Contraste, focus et accessibilité.","Contrast, focus and accessibility."],"Badges et notifications.":["Badges et notifications.","Badges and notifications."],"Langue, dates, nombres et devise.":["Langue, dates, nombres et devise.","Language, dates, numbers and currency."],"Code de sécurité et compte.":["Code de sécurité et compte.","Security code and account."],"Réduire l’aperçu":["Hanafina ny topimaso","Collapse preview"],"Afficher l’aperçu":["Asehoy ny topimaso","Show preview"],"Rétablir la position flottante":["Avereno ny toerana mitsingevana","Reset floating position"],"Position flottante de la sidebar réinitialisée.":["Naverina ny toeran’ny sidebar mitsingevana.","Floating sidebar position reset."],"Maintenez le clic ou le doigt sur n’importe quelle zone de la sidebar pour la déplacer librement sur tout l’écran.":["Tsindrio maharitra na ahetsiketsika amin’ny rantsan-tanana ny sidebar hamindra azy malalaka.","Hold click or touch anywhere on the sidebar to drag it freely across the screen."]};for(const k in X)TR[k]=TR[k]||X[k]}
 /* ---------- contrôles ---------- */
 const dens=()=>false,shw=()=>P.sh!="none"&&P.sh!="def",cust=()=>P.cm=="custom";
-const TABS=[["ap","Apparence"],["id","Logo et marque"],["bk","Background"],["ty","Typographie"],["ca","Cartes et bordures"],["li","Listes et densité"],["fl","Affichage des filtres"],["en","En-tête et navigation"],["nv","Bouton précédent / suivant"],["st","Barre d’actions"],["ct","Contraste et accessibilité"],["no","Notifications et badges"],["rg","Préférences régionales"],["cs","Compte et sécurité"]];
+const TABS=[["ap","Apparence"],["id","Logo et marque"],["bk","Background"],["ty","Typographie"],["ca","Cartes et bordures"],["li","Listes et densité"],["fl","Affichage des filtres"],["en","En-tête et navigation"],["nv","Bouton précédent / suivant"],["st","Barre d’actions"],["ct","Contraste et accessibilité"],["no","Notification, son et Badges"],["rg","Préférences régionales"],["cs","Compte et sécurité"]];
 const ENL=()=>{
  const hd=[["h","Header"],["hd"],["rm","hh","Hauteur",35,120,1,"px",()=>P.hdd=="top"||P.hdd=="bottom"],["rm","hdw","Largeur",400,1920,10,"px",()=>P.hdd=="top"||P.hdd=="bottom"],["rm","hdlw","Largeur",35,120,1,"px",()=>P.hdd!="top"&&P.hdd!="bottom"],["rm","hdfs","Taille du texte",60,160,1,"%"],["rm","hdbs","Taille des boutons",25,55,1,"px"],["rm","hdis","Taille des icônes",20,50,1,"px"],["rm","hdop","Opacité",20,100,1,"%"],["c","hbg","Couleur de fond"],["c","hfg","Couleur du texte"],["c","hdact","Couleur des éléments actifs"],["c","hdhov","Couleur au survol"],["rm","hdr","Rayon des coins",0,32,1,"px"],["s","hdpos","Position",[["fixed","Fixe"],["sticky","Collante"],["static","Statique"]]],["k","hdbd","Bordure"],["k","hdsh","Ombre"],["rm","hdshs","Étendue de l’ombre",0,80,1,"px"],["s","hdshm","Couleur de l’ombre",[["theme","Suivant le thème"],["custom","Personnalisée"]]],["c","hdshc","Couleur personnalisée de l’ombre",()=>P.hdshm=="custom"],["s","hdlab","Libellés",[["always","Toujours"],["hover","Au survol"],["never","Jamais"]]],["s","hdm","Comportement mobile",[["bar","Barre fixe"],["compact","Compacte (icônes)"],["overlay","Overlay"]],()=>true]];
  const sbHz=()=>P.sbd=="top"||P.sbd=="bottom";
@@ -4291,7 +4291,7 @@ li:[["s","lst","Style de liste",[["compact","Compacte"],["normal","Normal"],["sp
  ["k","tbpg","Afficher la pagination"],["s","tbn","Nombre de lignes affichées par défaut",[["0","Toutes"],["5","5"],["10","10"],["20","20"],["50","50"],["100","100"]]]],
 en:ENL(),
 ct:[["s","cm","Mode de contraste",[["normal","Normal"],["high","Élevé"],["custom","Personnalisée"]]],["r","ct","Contraste du texte",80,160,1,"%"],["c","tc","Texte principal",cust],["c","t2","Texte secondaire",cust],["c","bgc","Couleur de fond",cust],["c","lk","Liens",cust],["c","lkv","Liens visités",cust],["r","fcw","Épaisseur du focus",0,4,.5,"px"],["c","fcc","Couleur du focus"],["k","ra","Réduire les animations"]],
-no:[["h","Notifications par e-mail automatiques (Stock & Budgets)"],["emailAlerts"],["h","Apparence des badges et notifications"],["r","bz","Taille des badges",10,32,1,"px"],["c","bbg","Fond des badges"],["c","bfg","Texte des badges"],["r","br","Rayon des badges (%)",0,50,1,"%"],["s","bpos","Position des badges",[["tr","Haut-droite"],["tl","Haut-gauche"],["br","Bas-droite"],["bl","Bas-gauche"]]],["s","nst","Style des notifications",[["disc","Discret"],["std","Standard"],["hl","Mis en avant"]]],["c","cok","Succès"],["c","cwa","Avertissement"],["c","cno","Erreur"],["c","cin","Information"],["s","nan","Animation des notifications",[["none","Aucune"],["light","Légère"],["normal","Normal"]]]],
+no:[["h","Toasts et alertes"],["toastSound"],["h","Notifications par e-mail automatiques (Stock & Budgets)"],["emailAlerts"],["h","Apparence des badges et notifications"],["r","bz","Taille des badges",10,32,1,"px"],["c","bbg","Fond des badges"],["c","bfg","Texte des badges"],["r","br","Rayon des badges (%)",0,50,1,"%"],["s","bpos","Position des badges",[["tr","Haut-droite"],["tl","Haut-gauche"],["br","Bas-droite"],["bl","Bas-gauche"]]],["s","nst","Style des notifications",[["disc","Discret"],["std","Standard"],["hl","Mis en avant"]]],["c","cok","Succès"],["c","cwa","Avertissement"],["c","cno","Erreur"],["c","cin","Information"],["s","nan","Animation des notifications",[["none","Aucune"],["light","Légère"],["normal","Normal"]]]],
 rg:[["s","lang","Langue de l’interface",[["fr","Français"],["mg","Malagasy"],["en","English"]]],["s","dfmt","Format de date",[["dmy","JJ/MM/AAAA"],["mdy","MM/JJ/AAAA"],["ymd","AAAA-MM-JJ"],["dmon","JJ MMM AAAA"]]],["s","tfmt","Format de l’heure",[["24","24 h"],["12","12 h AM/PM"]]],["s","nfmt","Format des nombres",[["fr","1 234,56"],["en","1,234.56"],["sp","1 234.56"],["no","1234.56"]]],["s","cur","Devise",[["Ar","Ariary — Ar"],["MGA","MGA"],["EUR","Euro — €"],["USD","Dollar — $"]]],["s","cpos","Position du symbole",[["before","Avant"],["after","Après"]]],["s","cdec","Décimales",[["0","0"],["1","1"],["2","2"]]],["s","cths","Séparateur de milliers",[[" ","Espace"],[".","Point "],[",","Virgule"],["","Aucune"]]],["s","cds","Séparateur décimal",[[",","Virgule"],[".","Point "]]]]};
 function sbPrev(){const c=sbCol(P),lab=P.sblab,B=P.sbd=="bottom",R=P.sbd=="right",TP=P.sbd=="top",hz=B||TP,ov=P.sbs=="overlay",fl=sbFree(P),hv=lab=="hover"&&!ov,grp=P.sbs=="grouped",dk=P.sbbg=="#0f172a"||(P.sbbg&&P.sbbg!="transparent"&&/^#/.test(P.sbbg)&&lum(P.sbbg)<.5),tr=P.sbbg=="transparent",latW=sbW(P),barW=clp(P.sbw==null?D.sbw:P.sbw,430,1920),em=lab!="never"||ov||grp,pw=grp?Math.round(44+(clp(latW,150,360)-150)/210*48):Math.round(22+(clp(latW,35,250)-35)/215*56),pwx=Math.max(pw+34,68),bw=Math.round(52+(barW-430)/1490*48),bh=clp(Math.round(clp(P.sbbh,35,120)*.42),16,46),btnH=clp(Math.round(clp(P.sbbs,25,110)*.34),10,30),icSz=clp(Math.round(clp(P.sbis,20,105)*.22),6,18),fsSz=clp(Math.round(clp(P.sbfs,12,150)*.05+3),3,10);
  const bg=tr?"color-mix(in srgb,var(--sf) 24%,transparent)":(P.sbbg?mix(P.sbbg,"transparent",P.sbop):(grp?mix("var(--sf)","transparent",P.sbop):`linear-gradient(180deg,${mix("var(--p)","transparent",P.sbop)},${mix("var(--p2)","transparent",P.sbop)})`));
@@ -4340,7 +4340,7 @@ li:()=>`<div class="st-pvg">${tbPrev()}${lsPrev()}</div>`,
 en:hdPrev,
 ct:()=>{const hi=P.cm=="high",fw=hi?Math.max(3,P.fcw):P.fcw,vc=P.cm=="custom"&&P.lkv?P.lkv:"var(--p)";
  return pv("Aperçu",`<p style="margin:0 0 3px">${T("Texte principal")}</p><p class="mut" style="margin:0 0 6px">${T("Texte secondaire")}</p><p style="margin:0 0 8px"><a href="#" tabindex="-1">${T("Liens")}</a> · <a href="#" tabindex="-1" style="color:${vc}">${T("Liens visités")}</a></p><span class="st-fcs" style="outline:${fw}px solid ${P.fcc||"var(--ac)"}">${T("Bouton")}</span>`)},
-no:()=>pv("Badge",`<span class="st-bdp"><span class="st-bell">🔔</span><span class="st-badge" style="${({tr:"top:-6px;right:-8px",tl:"top:-6px;left:-8px",br:"bottom:-6px;right:-8px",bl:"bottom:-6px;left:-8px"})[P.bpos]}">3</span></span>`)+`<div class="st-pv" aria-live="polite"><b>${T("Notifications")}</b><div class="al ok">${T("Opération enregistrée avec succès.")}</div><div class="al wa">${T("Attention : stock bas.")}</div><div class="al no">${T("Erreur")}</div><div class="al in">${T("Information")}</div></div>`,
+no:()=>{const ts=window.__toastSoundApi?window.__toastSoundApi.get():null;const sndNote=ts?((!ts.enabled||ts.volume<=0)?"Mode silencieux":`Volume ${ts.volume} % · ${Math.round((ts.durationMs||3600)/100)/10} s`):"";return pv("Badge",`<span class="st-bdp"><span class="st-bell">🔔</span><span class="st-badge" style="${({tr:"top:-6px;right:-8px",tl:"top:-6px;left:-8px",br:"bottom:-6px;right:-8px",bl:"bottom:-6px;left:-8px"})[P.bpos]}">3</span></span>`+(sndNote?` <span class="st-em-pill" id="st-ts-pv-pill" style="margin-left:10px">${esc(sndNote)}</span>`:""))+`<div class="st-pv" aria-live="polite"><b>${T("Notifications")}</b><div class="al ok">${T("Opération enregistrée avec succès.")}</div><div class="al wa">${T("Attention : stock bas.")}</div><div class="al no">${T("Erreur")}</div><div class="al in">${T("Information")}</div></div>`},
 rg:()=>`<div class="st-pv"><b>${T("Date et heure actuelles")}</b><div id="st-dt" aria-live="off"></div><div>${T("Nombre")} : ${num(1234567.89,2)}</div><div>${T("Montant")} : ${cur(12500)} · ${cur(1234.5)}</div></div>`};
 let tab="ap",WN=null,wAcc=0,wTs=0,wLast=0,wLock=false,nvPvAct=-1,stbPvAct=0;
 const rr=(v,a,b)=>b>a?Math.min(1,Math.max(0,(v-a)/(b-a))):0;
@@ -4417,7 +4417,7 @@ function renameTheme(e){
 function thList(){const L_=P.themes||[];if(!L_.length)return"";const cur=JSON.stringify(snapOf(P)),pd=appDef("--p")||"#5B5CE6",ad=appDef("--ac")||"#FF8A5B";
  return`<h4 class="st-h">${T("Mes thèmes")}</h4><div class="st-thl">${L_.map(t=>{const on=JSON.stringify(t.s)==cur,arm=delArm===t.id;return`<div class="st-th${on?" on":""}"><span class="st-thc" aria-hidden="true"><i style="background:${esc(t.s.ap_p||pd)}"></i><i style="background:${esc(t.s.ap_ac||ad)}"></i></span><input type="text" class="st-tn" data-tn="${esc(t.id)}" value="${esc(t.name)}" maxlength="40" aria-label="${esc(T("Renommer le thème"))}">${on?`<span class="st-on">✓ ${T("Actif")}</span>`:`<button type="button" class="btn g s" data-thm="${esc(t.id)}">${T("Appliquer")}</button>`}<button type="button" class="btn g s ${arm?"":"ibt "}st-del" data-thd="${esc(t.id)}"${arm?' data-arm="1"':""} aria-label="${esc(arm?T("Confirmer ?"):T("Supprimer le thème"))}">${arm?esc(T("Confirmer ?")):'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>'}</button></div>`}).join("")}</div>`}
 function csHtml(){const a=(window.__acct&&window.__acct())||{},rp=(window.__resetPointInfo&&window.__resetPointInfo())||null,cm=!!P.consultMode,lk=cm?' disabled aria-disabled="true"':"";return`<div class="st-cs"><div class="st-cs-consult${cm?" is-on":""}"><div class="st-cs-consult-top"><div><h4 class="st-h" style="margin:0 0 4px;padding:0;border:0">${T("Mode Consultation (Lecture seule)")}</h4><p class="mut" style="margin:0">${T("Verrouille toute création, modification ou suppression de données pour consulter l’application en sécurité dans un environnement public ou partagé.")}</p></div><label class="st-cs-toggle" for="cs-consult-mode"><input id="cs-consult-mode" type="checkbox" data-k="consultMode"${cm?" checked":""}><span>${T(cm?"Activé":"Désactivé")}</span></label></div>${cm?`<div class="st-cs-consult-note" role="status">${T("Lecture seule active : l’ajout, la modification, la suppression, les encaissements et la réinitialisation sont bloqués. Les filtres, recherches, simulateurs et exports restent disponibles.")}</div>`:""}</div><h4 class="st-h">${T("Code de sécurité")}</h4><p class="mut">${T("Le code est demandé pour restaurer une sauvegarde, supprimer des données, modifier un rôle ou passer sur un compte administrateur.")}</p>${a.admin?`<button type="button" class="btn s" data-a="pin"${lk}>${T("Changer le code de sécurité")}</button>`:`<p class="mut">${T("Réservé aux administrateurs.")}</p>`}<h4 class="st-h">${T("Compte")}</h4><p>${esc(a.name||T("Non défini"))}${a.role?" · "+esc(a.role):""}</p><button type="button" class="btn g s" id="cs-user"${lk}>${T("Changer d’utilisateur")}</button><h4 class="st-h">${T("Sauvegarde")}</h4><p class="mut">${T("Copiez l’ensemble de vos données pour les conserver hors de l’appareil, ou restaurez une sauvegarde.")}</p><button type="button" class="btn g s" data-a="bk"${lk}>${T("Sauvegarde et restauration")}</button><h4 class="st-h">${T("Réinitialisation et restauration")}</h4><div class="st-cs-reset"><p class="mut" style="margin:0">Vide les <b>stocks, commandes, livraisons, encaissements, l’historique d’audit et la trésorerie</b>. Un point de restauration est créé automatiquement juste avant la suppression.</p><div class="st-cs-rp">${rp?`<strong>${T("Dernier point de restauration")} : ${esc(rp.when)}</strong><small>${esc(rp.summary)}${rp.by?" · "+esc(rp.by):""}</small>`:`<span>${T("Aucun point de restauration disponible.")}</span>`}</div><div class="st-cs-acts"><button type="button" class="btn d s" id="cs-reset-site" data-a="siteReset"${lk}>${T("Réinitialiser le site")}</button><button type="button" class="btn g s" id="cs-restore-site" data-a="siteRestore"${rp&&!cm?"":' disabled aria-disabled="true"'}>${T("Restaurer")}</button></div></div></div>`}
-const ctl=c=>{if(c[0]=="emailAlerts")return window.__stEmailNotifPanel?window.__stEmailNotifPanel():"";if(c[0]=="cs")return csHtml();if(c[0]=="sbfr"){let hasPos=false;try{hasPos=!!localStorage.getItem("jcgs.sbPos")}catch(e){}return sbFree(P)||hasPos?`<div class="st-k" style="margin:6px 0 4px"><button type="button" class="btn g s" data-sbfr="1">${T("Rétablir la position flottante")}</button></div><p class="mut" style="margin:0 0 10px;font-size:12.5px">${T("Maintenez le clic ou le doigt sur n’importe quelle zone de la sidebar pour la déplacer librement sur tout l’écran.")}</p>`:""; }if(c[0]=="stbr")return`<div class="st-k" style="margin:8px 0 4px"><button type="button" class="btn g s" data-stbr="1">${T("Réinitialiser la barre d’actions")}</button></div>`;if(c[0]=="bkr")return`<div class="st-k" style="margin:2px 0 12px"><button type="button" class="btn g s" data-bkr="1">${T("Rétablir l’arrière-plan par défaut")}</button></div>`;if(c[0]=="brr")return`<div class="st-k" style="margin:10px 0 4px"><button type="button" class="btn g s" data-brr="1">${T("Réinitialiser le logo et la marque")}</button></div>`;if(c[0]=="logoimg"){if(P.br_logo_show===false)return"";return`<div class="st-logo-row"><span class="br-hlogo st-logo-thumb" aria-hidden="true">${brLogoInner(P)}</span><div class="st-logo-acts"><span class="st-logo-lbl">${T("Image personnalisée du logo")}</span><div class="st-logo-btns"><button type="button" class="btn g s" id="st-logo-pick">${T("Choisir une image")}</button>${P.br_logo_img?`<button type="button" class="btn g s" id="st-logo-del">${T("Supprimer l’image")}</button>`:""}</div>${logoErr?`<small class="st-logo-err" role="alert">${esc(logoErr)}</small>`:""}<input type="file" id="st-logo-file" accept="image/*" hidden></div></div>`}if(c[0]=="nvbr")return`<div class="st-k" style="margin:8px 0 4px"><button type="button" class="btn g s" data-nvbr="1">${T("Réinitialiser l’arrière-plan du conteneur")}</button></div>`;if(c[0]=="nvr")return P.nvp=="free"||localStorage.getItem("jcgs.nvgPos")?`<div class="st-k" style="margin:2px 0 12px"><button type="button" class="btn g s" data-nvr="1">${T("Rétablir la position par défaut (en bas à gauche)")}</button></div><p class="mut" style="margin:0 0 10px;font-size:12.5px">${T("Maintenez le clic sur n’importe quelle partie du bouton et glissez pour le positionner librement sur l’écran. Clic droit (ou flèches haut/bas) pour l’historique, Début pour réinitialiser.")}</p>`:"";if(c[0]=="h")return`<h4 class="st-h">${T(c[1])}</h4>`;
+const ctl=c=>{if(c[0]=="toastSound")return window.__stToastSoundPanel?window.__stToastSoundPanel():"";if(c[0]=="emailAlerts")return window.__stEmailNotifPanel?window.__stEmailNotifPanel():"";if(c[0]=="cs")return csHtml();if(c[0]=="sbfr"){let hasPos=false;try{hasPos=!!localStorage.getItem("jcgs.sbPos")}catch(e){}return sbFree(P)||hasPos?`<div class="st-k" style="margin:6px 0 4px"><button type="button" class="btn g s" data-sbfr="1">${T("Rétablir la position flottante")}</button></div><p class="mut" style="margin:0 0 10px;font-size:12.5px">${T("Maintenez le clic ou le doigt sur n’importe quelle zone de la sidebar pour la déplacer librement sur tout l’écran.")}</p>`:""; }if(c[0]=="stbr")return`<div class="st-k" style="margin:8px 0 4px"><button type="button" class="btn g s" data-stbr="1">${T("Réinitialiser la barre d’actions")}</button></div>`;if(c[0]=="bkr")return`<div class="st-k" style="margin:2px 0 12px"><button type="button" class="btn g s" data-bkr="1">${T("Rétablir l’arrière-plan par défaut")}</button></div>`;if(c[0]=="brr")return`<div class="st-k" style="margin:10px 0 4px"><button type="button" class="btn g s" data-brr="1">${T("Réinitialiser le logo et la marque")}</button></div>`;if(c[0]=="logoimg"){if(P.br_logo_show===false)return"";return`<div class="st-logo-row"><span class="br-hlogo st-logo-thumb" aria-hidden="true">${brLogoInner(P)}</span><div class="st-logo-acts"><span class="st-logo-lbl">${T("Image personnalisée du logo")}</span><div class="st-logo-btns"><button type="button" class="btn g s" id="st-logo-pick">${T("Choisir une image")}</button>${P.br_logo_img?`<button type="button" class="btn g s" id="st-logo-del">${T("Supprimer l’image")}</button>`:""}</div>${logoErr?`<small class="st-logo-err" role="alert">${esc(logoErr)}</small>`:""}<input type="file" id="st-logo-file" accept="image/*" hidden></div></div>`}if(c[0]=="nvbr")return`<div class="st-k" style="margin:8px 0 4px"><button type="button" class="btn g s" data-nvbr="1">${T("Réinitialiser l’arrière-plan du conteneur")}</button></div>`;if(c[0]=="nvr")return P.nvp=="free"||localStorage.getItem("jcgs.nvgPos")?`<div class="st-k" style="margin:2px 0 12px"><button type="button" class="btn g s" data-nvr="1">${T("Rétablir la position par défaut (en bas à gauche)")}</button></div><p class="mut" style="margin:0 0 10px;font-size:12.5px">${T("Maintenez le clic sur n’importe quelle partie du bouton et glissez pour le positionner librement sur l’écran. Clic droit (ou flèches haut/bas) pour l’historique, Début pour réinitialiser.")}</p>`:"";if(c[0]=="h")return`<h4 class="st-h">${T(c[1])}</h4>`;
  if(c[0]=="th")return thList();
  if(c[0]=="sb"||c[0]=="hd"){const lockSvg='<svg class="sbd-lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';const g=(lg,L,k,cx,pp)=>`<fieldset class="st-fs"><legend>${T(lg)}</legend><div class="sbd-grid${cx?" "+cx:" sbd-pos"}"${pp?` data-p="${pp}"`:""} role="radiogroup" aria-label="${esc(T(lg))}">${L.map(([id,n])=>{const isPos=k=="hdd"||k=="sbd";const occ=isPos&&((k=="hdd"&&sbSide(P)==id)||(k=="sbd"&&SB2[id]==P.hdd));const occMsg=k=="hdd"?"Déjà utilisée par le sidebar":"Déjà utilisée par le header";const occId=`sbd-occ-${k}-${id}`;const chk=P[k]==id&&!occ;return`<button type="button" role="radio" class="sbd" aria-checked="${chk}" tabindex="${chk?0:-1}" data-rk="${k}" data-rv="${id}"${occ?` disabled aria-disabled="true" data-occ="1" aria-describedby="${occId}" title="${esc(T(occMsg))}"`:""}><span class="sbt ${id}" aria-hidden="true"><i></i></span><small>${T(n)}</small>${occ?`<em class="sbd-occ" id="${occId}">${lockSvg}<span>${esc(T(occMsg))}</span></em>`:""}</button>`}).join("")}</div></fieldset>`;return c[0]=="hd"?g("Position du header",POS4,"hdd")+g("Style de header",SBSTY,"hds","sg",P.hdd):g("Position de la sidebar",SBPOS,"sbd")+g("Style de sidebar",SBSTY_SB,"sbs","sg",sbSide(P))}
  const[ty,k,lb,a,b,s,u,cd]=c,mn=(ty=="rm"||ty=="rmg")?a:0,f=typeof(ty[0]=="r"?cd:ty=="s"?c[4]:ty=="t"?c[5]:c[3])=="function"?(ty[0]=="r"?cd:ty=="s"?c[4]:ty=="t"?c[5]:c[3]):null;if(f&&!f())return"";const id="st_"+k;
@@ -4430,16 +4430,16 @@ const ctl=c=>{if(c[0]=="emailAlerts")return window.__stEmailNotifPanel?window.__
  if(ty=="t")return`<label for="${id}">${T(lb)}<input id="${id}" data-k="${k}" type="text" maxlength="${b||40}" placeholder="${esc(a||"")}" value="${esc(P[k]??"")}"></label>`;
  return`<label for="${id}">${T(lb)}<select id="${id}" data-k="${k}">${O(typeof c[3]=="function"?c[3]():c[3]).map(([v,t])=>`<option value="${esc(v)}"${String(P[k])==v?" selected":""}>${esc(T(t))}</option>`).join("")}</select></label>`};
 const pvt=()=>`<div class="st-ph"><i class="st-live" aria-hidden="true"></i><b>${T("Aperçu en direct")}</b><button type="button" class="btn g s st-pt" id="st-pt" aria-expanded="${!P.prv}" aria-controls="stp">${P.prv?"▸ ":"▾ "}${T(P.prv?"Afficher l’aperçu":"Réduire l’aperçu")}</button></div>`;
-const TDESC={ap:"Couleurs et thème de l’interface.",id:"Personnalisez le logo, la marque et l’intitulé.",ty:"Police, taille et lisibilité du texte.",ca:"Coins, bordures et ombres des cartes.",li:"Listes, densité et tableaux de l’application.",en:"En-tête, barre de navigation et sidebar.",fl:"Affichage, taille et position du filtre par genre et par produit.",nv:"Style, couleurs des boutons, arrière-plan du conteneur (dégradé, verre dépoli, motif, bordure, ombre, marges), application globale et emplacement.",st:"Activation par défaut, police des boutons, fond (couleur, transparence, flou) et position de la barre d’actions.",ct:"Contraste, focus et accessibilité.",no:"Alertes automatiques par e-mail (stock bas et budgets), service SMS automatique (paiements et livraisons groupées), badges et notifications.",rg:"Langue, dates, nombres et devise.",cs:"Code de sécurité, compte, sauvegarde, réinitialisation et restauration.",bk:"Halos de couleur et comportement de l’arrière-plan."};
+const TDESC={ap:"Couleurs et thème de l’interface.",id:"Personnalisez le logo, la marque et l’intitulé.",ty:"Police, taille et lisibilité du texte.",ca:"Coins, bordures et ombres des cartes.",li:"Listes, densité et tableaux de l’application.",en:"En-tête, barre de navigation et sidebar.",fl:"Affichage, taille et position du filtre par genre et par produit.",nv:"Style, couleurs des boutons, arrière-plan du conteneur (dégradé, verre dépoli, motif, bordure, ombre, marges), application globale et emplacement.",st:"Activation par défaut, police des boutons, fond (couleur, transparence, flou) et position de la barre d’actions.",ct:"Contraste, focus et accessibilité.",no:"Sons et affichage des toasts et alertes, alertes automatiques par e-mail (stock bas et budgets), service SMS automatique, badges et notifications.",rg:"Langue, dates, nombres et devise.",cs:"Code de sécurité, compte, sauvegarde, réinitialisation et restauration.",bk:"Halos de couleur et comportement de l’arrière-plan."};
 const hd=()=>`<div class="st-hd"><h3>${T((TABS.find(x=>x[0]==tab)||[0,""])[1])}</h3><p>${T(TDESC[tab]||"")}</p></div>`;
 const grpS=L=>{const o=[];let c=null;L.forEach(x=>{if(x[0]=="h"||!c){c=[];o.push(c)}c.push(x)});return o.map(g=>`<section class="st-sec">${g.map(ctl).join("")}</section>`).join("")};
 const body=()=>`<div id="stp" role="tabpanel" aria-labelledby="stt_${tab}" data-stab="${tab}">${hd()}<div class="st-prev${P.prv&&PV[tab]?" min":""}">${PV[tab]?pvt()+PV[tab]():""}</div>${grpS(CT[tab])}</div><div role="tablist" class="st-tabs" aria-label="${esc(T("Paramètres du site"))}">${TABS.map(([i,t])=>`<button type="button" role="tab" id="stt_${i}" aria-selected="${i==tab}" aria-controls="stp" data-stt="${i}" tabindex="${i==tab?0:-1}">${T(t)}</button>`).join("")}</div><div class="st-ft"><button type="button" class="btn g s" id="st-rs"${rsArmed?' data-arm="1"':""}>${T(rsArmed?"Confirmer ?":"Réinitialiser")}</button><button type="button" class="btn g s" id="st-cn">${T("Annuler")}</button><button type="button" class="btn s" id="st-sv">${T("Enregistrer")}</button><small class="mut" role="status"${stMsg.text?` data-tone="${esc(stMsg.tone||"ok")}"`:""}>${esc(stMsg.text||T("Les modifications sont appliquées automatiquement."))}</small></div>`;
 const clock=()=>{const e=document.getElementById("st-dt");if(e){const d=new Date();e.textContent=date(d)+" · "+time(d)}};
 setInterval(clock,1000);
-function render(focus){if(!WN)return;const bd=WN.querySelector("#stbody"),tl=bd.querySelector(".st-tabs"),pn=bd.querySelector("#stp");WN.querySelector("#stwt").textContent=T("Paramètres du site");WN.querySelector("#stwx").setAttribute("aria-label",T("Fermer"));const tg=document.getElementById("sbtog");if(tg)tg.setAttribute("aria-label",T("Menu"));
+function render(focus){if(!WN)return;const bd=WN.querySelector("#stbody"),tl=bd.querySelector(".st-tabs"),pn=bd.querySelector("#stp");WN.querySelector("#stwt").textContent=T("Paramètres du site");WN.querySelector("#stwx").setAttribute("aria-label",T("Fermer"));const fi=WN.querySelector("#st-find-q");if(fi){fi.placeholder=T("Rechercher dans les paramètres")+"…";fi.setAttribute("aria-label",T("Rechercher dans les paramètres"))}const tg=document.getElementById("sbtog");if(tg)tg.setAttribute("aria-label",T("Menu"));
  if(tl&&pn)patch(bd,tl,pn);else bd.innerHTML=body();
  bd.querySelector("#stp").dataset.stab=tab;clock();
- if(tab=="no"&&typeof window.__stEmailNotifBind==="function"){window.__stEmailNotifBind(bd.querySelector("#stp"),()=>render())}
+ if(tab=="no"){if(typeof window.__stToastSoundBind==="function")window.__stToastSoundBind(bd.querySelector("#stp"),f=>render(f));if(typeof window.__stEmailNotifBind==="function")window.__stEmailNotifBind(bd.querySelector("#stp"),()=>render())}
  {const a=bd.querySelector(".st-tabs [aria-selected=true]");if(a){const t=a.parentNode;t.scrollLeft=a.offsetLeft-(t.clientWidth-a.offsetWidth)/2}}
  if(focus){const e=WN.querySelector(focus[0]=="["?focus:`[data-k="${focus}"]`);e&&e.focus()}}
 /* mise à jour en place : la barre d’onglets (et son défilement) et l’aperçu vivant ne sont jamais recréés */
@@ -4520,15 +4520,21 @@ function wire(){const h=WN.querySelector("#stwh");let st=null;
   else if(b.dataset.nvr!=null){try{localStorage.removeItem("jcgs.nvgPos")}catch(e){}if(P.nvp=="free"){P.nvp="float";save();apply();setStStatus(T("Position du bouton réinitialisée."),"ok",2500);render('[data-k="nvp"]')}else{window.dispatchEvent(new Event("nv-update"));setStStatus(T("Position du bouton réinitialisée."),"ok",2500)}}
    else if(b.dataset.clr){P[b.dataset.clr]="";save();apply();setStStatus(T("Couleurs réinitialisées par défaut."),"ok",2500);render(`[data-k="${b.dataset.clr}"]`)}
   else if(b.id=="st-pt"){P.prv=!P.prv;save();render('[id="st-pt"]')}
-  else if(b.id=="st-rs"){if(!rsArmed){rsArmed=true;clearTimeout(rsTimer);rsTimer=setTimeout(()=>{if(rsArmed){rsArmed=false;render()}},4500);setStStatus(T("Cliquez à nouveau pour réinitialiser tous les paramètres."),"wa",4500);render("#st-rs");return}clearTimeout(rsTimer);rsArmed=false;delArm=null;logoErr="";const prev=P,w=P.win,th=P.themes,pv=P.prv;P=Object.assign({},D);P.win=w;P.themes=th;P.prv=pv;try{localStorage.removeItem("jcgs.nvgPos");localStorage.removeItem("jcgs.sbPos")}catch(e){}if(!save()){P=prev;save();setStStatus(T("Impossible d’enregistrer les préférences (stockage plein)."),"no");return}openSnap=snapOf(P);apply();if([...REG].some(k=>P[k]!==prev[k]))appRefresh();setStStatus(T("Paramètres réinitialisés par défaut."),"ok");render("#st-rs")}
+  else if(b.id=="st-rs"){if(!rsArmed){rsArmed=true;clearTimeout(rsTimer);rsTimer=setTimeout(()=>{if(rsArmed){rsArmed=false;render()}},4500);setStStatus(T("Cliquez à nouveau pour réinitialiser tous les paramètres."),"wa",4500);render("#st-rs");return}clearTimeout(rsTimer);rsArmed=false;delArm=null;logoErr="";const prev=P,w=P.win,th=P.themes,pv=P.prv;P=Object.assign({},D);P.win=w;P.themes=th;P.prv=pv;try{localStorage.removeItem("jcgs.nvgPos");localStorage.removeItem("jcgs.sbPos")}catch(e){}if(!save()){P=prev;save();setStStatus(T("Impossible d’enregistrer les préférences (stockage plein)."),"no");return}if(window.__toastSoundApi&&typeof window.__toastSoundApi.reset==="function")window.__toastSoundApi.reset();openSnap=snapOf(P);apply();if([...REG].some(k=>P[k]!==prev[k]))appRefresh();setStStatus(T("Paramètres réinitialisés par défaut."),"ok");render("#st-rs")}
   else if(b.id=="st-cn"){clearTimeout(rsTimer);clearTimeout(delTimer);rsArmed=false;delArm=null;logoErr="";const prev=P;if(openSnap){const dirty=JSON.stringify(snapOf(P))!==JSON.stringify(openSnap),w=P.win,th=P.themes,pv=P.prv;P=Object.assign({},D,openSnap);P.win=w;P.themes=th;P.prv=pv;repairPos(P);save();apply();if([...REG].some(k=>P[k]!==prev[k]))appRefresh();if(dirty&&typeof window.saasToast==="function")window.saasToast(T("Modifications annulées."),"")}closeSettings()}
   else if(b.id=="st-sv"){const prevTh=P.themes,res=saveTheme();if(!save()){P.themes=prevTh;setStStatus(T("Impossible d’enregistrer les préférences (stockage plein)."),"no");return}openSnap=snapOf(P);rsArmed=false;delArm=null;clearTimeout(rsTimer);clearTimeout(delTimer);const msg=res=="saved"?T("Thème enregistré dans « Mes thèmes »."):res=="duplicate"?T("Modifications enregistrées (ce thème existe déjà dans « Mes thèmes »)."):T("Préférences enregistrées.");if(typeof window.saasToast==="function")window.saasToast(msg,res=="duplicate"?"wa":"ok");closeSettings()}else if(b.id=="stwf")toggleFs(b);else if(b.id=="stwx")closeSettings()});
+ const stFindIdx=(()=>{const fold=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();const out=[];TABS.forEach(([id,lbl])=>{out.push({tab:id,tabLbl:lbl,title:lbl,sub:TDESC[id]||"",sel:"",kw:fold(lbl+" "+(TDESC[id]||"")+" "+id)});(CT[id]||[]).forEach(c=>{if(c[0]==="h")out.push({tab:id,tabLbl:lbl,title:c[1],sub:lbl,sel:"",kw:fold(lbl+" "+c[1])});else if(c[2])out.push({tab:id,tabLbl:lbl,title:c[2],sub:lbl,sel:`[data-k="${c[1]}"]`,kw:fold(lbl+" "+c[2]+" "+c[1])})})});[["Toasts et alertes","Sons des toasts, mode silencieux, volume, durée, position, max toasts","#st-ts-mod","toasts alertes sons audio mode silencieux volume duree position nombre maximal reinitialiser"],["Mode silencieux / couper tous les sons","Toasts et alertes — interrupteur général","#st-ts-master","mode silencieux couper tous les sons muet mute audio toast"],["Volume général des sons","Toasts et alertes — curseur 0 à 100 %","#st-ts-vol-rng","volume curseur niveau sonore audio toast alerte"],["Son Succès · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="ok"]',"son succes tester melodie toast ok"],["Son Erreur · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="no"]',"son erreur tester alerte toast"],["Son Avertissement · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="wa"]',"son avertissement tester warning toast"],["Son Information · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="in"]',"son information tester info toast"],["Son Alerte critique · Tester","Toasts et alertes — choix du son et bouton Tester",'[data-ts-type-snd="crit"]',"son alerte critique tester urgent toast"],["Durée d’affichage des toasts","Toasts et alertes — 2 s à 10 s",'[data-ts-k="durationMs"]',"duree affichage toast alerte secondes"],["Position à l’écran des toasts","Toasts et alertes — bas, haut, gauche, centre, droite",'[data-ts-k="position"]',"position ecran toast coin bas haut gauche droite centre"],["Toasts max. affichés simultanément","Toasts et alertes — 1 à 8 toasts",'[data-ts-k="maxToasts"]',"nombre maximal toasts affiches pile simultanement"],["Notifications par e-mail et SMS automatiques","Stock, budgets et rappels SMS","#st-em-mod","email mail sms stock budgets rappel notification"]].forEach(([title,sub,sel,kw])=>out.push({tab:"no",tabLbl:"Notification, son et Badges",title,sub,sel,kw:fold("Notification, son et Badges "+title+" "+sub+" "+kw)}));out.push({tab:"cs",tabLbl:"Compte et sécurité",title:"Mode Consultation (Lecture seule)",sub:"Verrouiller l’édition des données",sel:"#cs-consult-mode",kw:fold("Mode Consultation lecture seule verrouiller compte securite")});return out})();
+ const stFindInp=WN.querySelector("#st-find-q"),stFindClr=WN.querySelector("#st-find-clr"),stFindRes=WN.querySelector("#st-find-res");
+ const runStFind=()=>{if(!stFindInp||!stFindRes)return;const q=stFindInp.value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();stFindClr.hidden=!stFindInp.value.length;if(!q){stFindRes.hidden=true;stFindRes.innerHTML="";return}const toks=q.split(/\s+/).filter(Boolean);const hits=stFindIdx.filter(it=>toks.every(tk=>it.kw.includes(tk))).slice(0,10);stFindRes.hidden=false;if(!hits.length){stFindRes.innerHTML=`<div class="st-find-empty">${esc(T("Aucun paramètre trouvé"))}</div>`;return}stFindRes.innerHTML=hits.map((h,i)=>`<button type="button" class="st-find-item" data-stf-i="${i}" data-stf-tab="${esc(h.tab)}" data-stf-sel="${esc(h.sel)}"><b>${esc(T(h.title))}</b><small>${esc(T(h.tabLbl))}${h.sub&&h.sub!==h.tabLbl?" · "+esc(h.sub):""}</small></button>`).join("")};
+ if(stFindInp){stFindInp.addEventListener("input",runStFind);stFindInp.addEventListener("keydown",e=>{if(e.key==="Escape"&&stFindInp.value){e.stopPropagation();stFindInp.value="";runStFind()}else if(e.key==="Enter"){const first=stFindRes&&stFindRes.querySelector(".st-find-item");if(first){e.preventDefault();first.click()}}})}
+ if(stFindClr){stFindClr.addEventListener("click",()=>{stFindInp.value="";runStFind();stFindInp.focus()})}
+ if(stFindRes){stFindRes.addEventListener("click",e=>{const it=e.target.closest(".st-find-item");if(!it)return;const tId=it.dataset.stfTab,sel=it.dataset.stfSel;stFindInp.value="";runStFind();if(tId&&tId!==tab){tab=tId;rsArmed=false;delArm=null;clearTimeout(rsTimer);clearTimeout(delTimer);render()}requestAnimationFrame(()=>{const pn=WN.querySelector("#stp");const tgt=sel?WN.querySelector(sel):pn;if(tgt&&pn){tgt.scrollIntoView({block:"center",behavior:"auto"});if(typeof tgt.focus==="function"&&sel)tgt.focus({preventScroll:true});tgt.classList.add("st-hit-flash");setTimeout(()=>tgt.classList.remove("st-hit-flash"),1100)}})})}
  WN.addEventListener("keydown",e=>{const t=e.target,ar=["ArrowRight","ArrowLeft","ArrowDown","ArrowUp","Home","End"];if(e.key=="Escape"){closeSettings();return}
   if(t.closest(".st-tabs")&&(e.key=="ArrowRight"||e.key=="ArrowLeft")){const i=TABS.findIndex(x=>x[0]==tab);setTab(TABS[(i+(e.key=="ArrowRight"?1:TABS.length-1))%TABS.length][0])}
   if(t.matches&&t.matches("[data-rk]")&&ar.includes(e.key)){e.preventDefault();const g=[...t.closest("[role=radiogroup]").querySelectorAll("[data-rk]:not(:disabled):not([aria-disabled='true'])")];if(!g.length)return;const idx=Math.max(0,g.indexOf(t));const n=e.key=="Home"?g[0]:e.key=="End"?g[g.length-1]:g[(idx+(e.key=="ArrowRight"||e.key=="ArrowDown"?1:g.length-1))%g.length];if(n)pick(n.dataset.rk,n.dataset.rv)}});
  WN.addEventListener("wheel",tabsWheel,{passive:false})}
 function mount(){if(WN)return WN;WN=document.createElement("section");WN.id="stwin";WN.tabIndex=-1;WN.setAttribute("role","dialog");WN.setAttribute("aria-modal","false");WN.setAttribute("aria-labelledby","stwt");WN.hidden=true;
- WN.innerHTML=`<div class="stw-h" id="stwh" title="${esc(T("Déplacer pour repositionner"))}"><span aria-hidden="true">⚙</span><b id="stwt"></b><button type="button" class="ib" id="stwf" aria-label="${esc(T("Plein écran"))}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><button type="button" class="ib popup-close" id="stwx" aria-label="${esc(T("Fermer"))}" title="${esc(T("Fermer"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div id="stbody"></div>`+["n","s","e","w","ne","nw","se","sw"].map(d=>`<i class="stw-r" data-d="${d}" aria-hidden="true"></i>`).join("");
+ WN.innerHTML=`<div class="stw-h" id="stwh" title="${esc(T("Déplacer pour repositionner"))}"><span aria-hidden="true">⚙</span><b id="stwt"></b><button type="button" class="ib" id="stwf" aria-label="${esc(T("Plein écran"))}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><button type="button" class="ib popup-close" id="stwx" aria-label="${esc(T("Fermer"))}" title="${esc(T("Fermer"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="st-find"><div class="st-find-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="st-find-q" type="search" autocomplete="off" placeholder="${esc(T("Rechercher dans les paramètres"))}…" aria-label="${esc(T("Rechercher dans les paramètres"))}"><button type="button" id="st-find-clr" aria-label="${esc(T("Fermer"))}" hidden>×</button></div><div class="st-find-res" id="st-find-res" hidden></div></div><div id="stbody"></div>`+["n","s","e","w","ne","nw","se","sw"].map(d=>`<i class="stw-r" data-d="${d}" aria-hidden="true"></i>`).join("");
  document.body.append(WN);wire();return WN}
 window.openSettings=function(initTab){mount();if(initTab&&TABS.some(x=>x[0]==initTab))tab=initTab;clearTimeout(rsTimer);clearTimeout(delTimer);clearTimeout(stMsgTimer);stMsg={text:"",tone:""};rsArmed=false;delArm=null;logoErr="";openSnap=snapOf(P);WN.hidden=false;if(typeof zRaise==="function")zRaise(WN);else{window.__winZ=Math.max(window.__winZ||75,75)+1;WN.style.zIndex=window.__winZ}P.win.open=true;save();geo();render();if(typeof window.__syncScrollLock==="function")window.__syncScrollLock();WN.focus({preventScroll:true})};
 function closeSettings(){if(!WN||WN.hidden)return;clearTimeout(rsTimer);clearTimeout(delTimer);clearTimeout(stMsgTimer);rsArmed=false;delArm=null;stMsg={text:"",tone:""};logoErr="";WN.hidden=true;P.win.open=false;save();if(typeof window.__syncScrollLock==="function")window.__syncScrollLock();const b=document.getElementById("bu");b&&b.focus&&b.focus()}
@@ -4680,6 +4686,53 @@ bs.textContent+=`
 .st-em-log li>div{min-width:0;flex:1}
 .st-em-log li small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
 @container (max-width:620px){.st-ft{display:flex;flex-wrap:wrap;justify-content:flex-end}.st-ft small{flex:1 1 100%;order:2;text-align:center}.st-ft .btn{flex:1 1 auto;min-width:0;padding:6px 10px}}
+/* Recherche interne des paramètres */
+.st-find{position:relative;flex:none;padding:8px 14px 0;background:var(--dlg)}
+.st-find-box{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;border:1px solid var(--ln);border-radius:10px;background:var(--inp);color:var(--ink)}
+.st-find-box:focus-within{border-color:var(--p);box-shadow:0 0 0 2px color-mix(in srgb,var(--p) 18%,transparent)}
+.st-find-box svg{width:15px;height:15px;flex:none;stroke:var(--mut);fill:none;stroke-width:2}
+.st-find-box input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:13px;outline:0}
+.st-find-box input::placeholder{color:var(--mut)}
+#st-find-clr{flex:none;width:22px;height:22px;border:0;border-radius:6px;background:transparent;color:var(--mut);font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center}
+#st-find-clr:hover{background:var(--hd);color:var(--ink)}
+.st-find-res{position:absolute;left:14px;right:14px;top:calc(100% + 4px);z-index:12;max-height:240px;overflow-y:auto;padding:4px;border:1px solid var(--ln);border-radius:12px;background:var(--dlg);box-shadow:var(--shh,0 12px 28px rgba(0,0,0,.22));display:grid;gap:2px}
+.st-find-res[hidden]{display:none}
+.st-find-item{display:grid;gap:1px;width:100%;text-align:left;padding:7px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.st-find-item:hover,.st-find-item:focus-visible{background:var(--hd)}
+.st-find-item b{font-size:12.5px;font-weight:700;line-height:1.25}
+.st-find-item small{font-size:11.5px;color:var(--mut);line-height:1.25}
+.st-find-empty{padding:10px 12px;font-size:12.5px;color:var(--mut)}
+.st-hit-flash{outline:2px solid var(--p);outline-offset:3px;border-radius:10px}
+/* Module Toasts et alertes dans #stwin */
+.st-ts-wrap{display:grid;gap:12px;padding:4px 0 8px}
+.st-ts-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 12px;border:1px solid var(--ln);border-radius:12px;background:color-mix(in srgb,var(--p) 7%,var(--sf))}
+.st-ts-top.is-muted{background:var(--inp);border-color:color-mix(in srgb,var(--wa) 48%,var(--ln))}
+.st-ts-top-main{flex:1 1 210px;min-width:0;display:grid;gap:3px}
+.st-ts-top-main strong{font-size:13.5px;line-height:1.25;color:var(--ink)}
+.st-ts-top-main small{font-size:12px;line-height:1.35;color:var(--mut)}
+.st-ts-top-ctrl{flex:none;gap:8px;min-height:32px!important;font-size:12.5px;font-weight:700}
+.st-ts-vol{padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf)}
+.st-ts-vol .st-r{margin:0!important}
+.st-ts-list{display:grid;gap:8px}
+.st-ts-row{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);transition:border-color .15s,opacity .15s}
+.st-ts-row.is-off{opacity:.68;background:var(--inp)}
+.st-ts-row-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.st-ts-type{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink)}
+.st-ts-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--p)}
+.st-ts-row[data-tone="ok"] .st-ts-dot{background:var(--ok)}
+.st-ts-row[data-tone="no"] .st-ts-dot{background:var(--no)}
+.st-ts-row[data-tone="wa"] .st-ts-dot{background:var(--wa)}
+.st-ts-row[data-tone="in"] .st-ts-dot{background:var(--in,var(--p))}
+.st-ts-row[data-tone="crit"] .st-ts-dot{background:var(--no);box-shadow:0 0 0 3px color-mix(in srgb,var(--no) 22%,transparent)}
+.st-ts-row-ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+#stp .st-ts-row-ctrl select{margin-top:0!important;height:36px;font-size:13px}
+.st-ts-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.st-ts-meta label{margin:0!important;display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--ink)}
+#stp .st-ts-meta select{margin-top:0!important;height:38px;font-size:13px}
+.st-ts-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px}
+.st-ts-foot small{flex:1 1 200px;font-size:11.5px;line-height:1.35;color:var(--mut)}
+@container (max-width:480px){.st-ts-meta{grid-template-columns:1fr}.st-ts-row-ctrl{grid-template-columns:1fr}.st-ts-row-ctrl .btn{width:100%;justify-content:center}}
+@media(max-width:640px){.st-find{padding:8px 12px 0}.st-find-box input{font-size:16px}.st-find-res{left:12px;right:12px}#stp .st-ts-row-ctrl select,#stp .st-ts-meta select{font-size:16px}.st-ts-meta{grid-template-columns:1fr}}
 #stwin.stw-fs{max-width:100vw!important;width:100vw!important;height:var(--vvh,100dvh)!important;max-height:var(--vvh,100dvh)!important}
 @media(max-width:640px){
   html #stwin{max-width:100vw!important;width:100vw!important;height:var(--vvh,100dvh)!important;max-height:var(--vvh,100dvh)!important}
@@ -6437,7 +6490,7 @@ function setProdCatMinStock(cat,rawVal,opts){if(typeof S==="undefined"||!S)retur
 function setProdMinStock(nm,rawVal,opts){if(typeof S==="undefined"||!S)return 0;if(!S.stkMin||typeof S.stkMin!=="object"||Array.isArray(S.stkMin))S.stkMin={};const k=gfNm(nm);if(!k)return 0;const cleaned=String(rawVal==null?"":rawVal).replace(/\s+/g,"").replace(",",".");const parsed=cleaned===""?0:Number(cleaned);const val=Number.isFinite(parsed)&&parsed>0?Math.round(parsed):0;if(val>0)S.stkMin[k]=val;else delete S.stkMin[k];if(Array.isArray(S.prods)){const p=S.prods.find(x=>gfNm(x.name)===k);if(p){if(val>0)p.minStock=val;else delete p.minStock}}const o=opts||{};if(o.persist!==false&&typeof save==="function")save();if(typeof window.__syncGfStock==="function")window.__syncGfStock();if(typeof window.syncStkNavBadge==="function")window.syncStkNavBadge();if(o.toast&&typeof window.saasToast==="function"){const curKg=gfProdStock(nm);const eff=prodMinStock(nm);if(eff>0&&curKg<eff){window.saasToast(`Alerte stock bas « ${nm} » : ${n(curKg)} kg disponibles sous le seuil de ${n(eff)} kg.`,curKg<=0||curKg<=eff*0.25?"no":"wa",4600)}else{window.saasToast(val>0?`Seuil d’alerte « ${nm} » enregistré : ${n(val)} kg.`:`Seuil personnalisé « ${nm} » supprimé.`,"ok")}}return val}
 function prodLowStockAlerts(){if(typeof S==="undefined"||!S)return[];const map=new Map(),add=nm=>{const s=String(nm||"").trim();if(!s)return;const k=gfNm(s);if(!map.has(k))map.set(k,s)};(S.prods||[]).forEach(p=>add(p.name));(window.__gfAllOrders||S.orders||[]).forEach(o=>add(o.product));if(S.stkMin&&typeof S.stkMin==="object"){Object.keys(S.stkMin).forEach(k=>{if(+S.stkMin[k]>0&&!map.has(k))map.set(k,k.charAt(0).toUpperCase()+k.slice(1))})}const out=[];map.forEach((name,key)=>{const info=prodThresholdInfo(name),min=info.min;if(!(min>0))return;const kg=gfProdStock(name);if(kg<min)out.push({key,name,kg,min,deficit:Math.max(0,min-kg),cat:info.cat,source:info.source})});return out.sort((a,b)=>(a.kg<=0)-(b.kg<=0)||b.deficit-a.deficit||a.name.localeCompare(b.name,"fr"))}
 function buildStkAlertEmailHref(items,toAddr){const list=Array.isArray(items)?items:prodLowStockAlerts();const to=String(toAddr||(S&&S.stkNotif&&S.stkNotif.emailTo)||"").trim();const brName=typeof window.__brandLabel==="function"?window.__brandLabel(" — "):"Gestion Gros Grains & Épices";const sub=list.length?`Alerte stock bas (${list.length} produit${list.length>1?"s":""}) — ${brName}`:`Suivi des seuils de stock — ${brName}`;const lines=list.length?["Bonjour,","",`Les produits suivants sont passés sous leur seuil d’alerte défini (${dfr(TODAY)}) :`,"",...list.map(x=>`- ${x.name} (${x.cat=="epices"?"Épices":"Grains"}) : ${n(x.kg)} kg disponibles / seuil ${n(x.min)} kg (déficit : ${n(x.deficit)} kg)`),"","Merci de planifier le réapprovisionnement."]:["Bonjour,","",`Tous les seuils de stock configurés sont conformes au ${dfr(TODAY)}.`];return`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(lines.join("\n"))}`}
-function checkStkNotifications(opts){if(typeof S==="undefined"||!S||!S.stkNotif)return{triggered:0};const o=opts||{};const cfg=S.stkNotif;cfg.sentSigs=(cfg.sentSigs&&typeof cfg.sentSigs==="object")?cfg.sentSigs:{};cfg.log=Array.isArray(cfg.log)?cfg.log:[];const lows=prodLowStockAlerts();const lowKeys=new Set(lows.map(x=>x.key));Object.keys(cfg.sentSigs).forEach(k=>{if(!lowKeys.has(k))delete cfg.sentSigs[k]});if(!lows.length){try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}return{triggered:0}}const toSend=o.force?lows:lows.filter(x=>cfg.sentSigs[x.key]!==(x.kg+":"+x.min));if(!toSend.length)return{triggered:0};toSend.forEach(x=>{cfg.sentSigs[x.key]=x.kg+":"+x.min});const channels=[];const summaryTxt=toSend.length===1?`${toSend[0].name} : ${n(toSend[0].kg)} kg / seuil ${n(toSend[0].min)} kg`:`${toSend.length} produits sous le seuil (${toSend.slice(0,3).map(x=>x.name+" "+n(x.kg)+" kg").join(", ")}${toSend.length>3?"…":""})`;if(cfg.push&&typeof Notification!=="undefined"&&Notification.permission==="granted"){try{new Notification("Alerte stock bas · Grains & Épices",{body:summaryTxt,tag:"gge-stk-low"}) ;channels.push("push")}catch(_){}}const mailHref=buildStkAlertEmailHref(toSend,cfg.emailTo);const dailySkip=!o.force&&cfg.freq==="daily"&&cfg.lastDailyDate===TODAY;if(cfg.email&&cfg.emailTo&&cfg.stockLowOn!==false&&!dailySkip){channels.push("email");cfg.lastDailyDate=TODAY;if(cfg.webhookUrl&&/^https?:\/\//i.test(cfg.webhookUrl)){try{fetch(cfg.webhookUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:"stock_low_threshold",date:TODAY,to:cfg.emailTo,items:toSend})}).catch(()=>{})}catch(_){}}}if(channels.length||o.force){cfg.log.push({ts:Date.now(),d:TODAY,kind:"stock",channels:channels.length?channels:["app"],emailTo:cfg.emailTo||"",count:toSend.length,summary:summaryTxt,mailto:mailHref});if(cfg.log.length>50)cfg.log.splice(0,cfg.log.length-50);try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}}if(typeof window.saasToast==="function"&&(channels.length||o.force)){const hasCrit=toSend.some(x=>x.kg<=0||x.kg<=x.min*0.25);const act=(cfg.email&&cfg.emailTo&&cfg.stockLowOn!==false)?{label:"Envoyer l’e-mail",href:mailHref}:null;window.saasToast((channels.includes("push")?"Notification push envoyée · ":"Alerte stock bas · ")+summaryTxt,hasCrit?"no":"wa",5600,act)}return{triggered:toSend.length,channels,mailHref}}
+function checkStkNotifications(opts){if(typeof S==="undefined"||!S||!S.stkNotif)return{triggered:0};const o=opts||{};const cfg=S.stkNotif;cfg.sentSigs=(cfg.sentSigs&&typeof cfg.sentSigs==="object")?cfg.sentSigs:{};cfg.log=Array.isArray(cfg.log)?cfg.log:[];const lows=prodLowStockAlerts();const lowKeys=new Set(lows.map(x=>x.key));Object.keys(cfg.sentSigs).forEach(k=>{if(!lowKeys.has(k))delete cfg.sentSigs[k]});if(!lows.length){try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}return{triggered:0}}const toSend=o.force?lows:lows.filter(x=>cfg.sentSigs[x.key]!==(x.kg+":"+x.min));if(!toSend.length)return{triggered:0};toSend.forEach(x=>{cfg.sentSigs[x.key]=x.kg+":"+x.min});const channels=[];const summaryTxt=toSend.length===1?`${toSend[0].name} : ${n(toSend[0].kg)} kg / seuil ${n(toSend[0].min)} kg`:`${toSend.length} produits sous le seuil (${toSend.slice(0,3).map(x=>x.name+" "+n(x.kg)+" kg").join(", ")}${toSend.length>3?"…":""})`;if(cfg.push&&typeof Notification!=="undefined"&&Notification.permission==="granted"){try{new Notification("Alerte stock bas · Grains & Épices",{body:summaryTxt,tag:"gge-stk-low"}) ;channels.push("push")}catch(_){}}const mailHref=buildStkAlertEmailHref(toSend,cfg.emailTo);const dailySkip=!o.force&&cfg.freq==="daily"&&cfg.lastDailyDate===TODAY;if(cfg.email&&cfg.emailTo&&cfg.stockLowOn!==false&&!dailySkip){channels.push("email");cfg.lastDailyDate=TODAY;if(cfg.webhookUrl&&/^https?:\/\//i.test(cfg.webhookUrl)){try{fetch(cfg.webhookUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:"stock_low_threshold",date:TODAY,to:cfg.emailTo,items:toSend})}).catch(()=>{})}catch(_){}}}if(channels.length||o.force){cfg.log.push({ts:Date.now(),d:TODAY,kind:"stock",channels:channels.length?channels:["app"],emailTo:cfg.emailTo||"",count:toSend.length,summary:summaryTxt,mailto:mailHref});if(cfg.log.length>50)cfg.log.splice(0,cfg.log.length-50);try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}}if(typeof window.saasToast==="function"&&(channels.length||o.force)){const hasCrit=toSend.some(x=>x.kg<=0||x.kg<=x.min*0.25);const act=(cfg.email&&cfg.emailTo&&cfg.stockLowOn!==false)?{label:"Envoyer l’e-mail",href:mailHref}:null;window.saasToast((channels.includes("push")?"Notification push envoyée · ":"Alerte stock bas · ")+summaryTxt,hasCrit?"crit":"wa",5600,act)}return{triggered:toSend.length,channels,mailHref}}
 window.__checkStkNotifs=checkStkNotifications;
 function prodMarketRateInfo(nm){
   const rawName=String(nm||"").trim();
@@ -6536,7 +6589,7 @@ window.__checkPriceAlertsOnOrder=function(ob){
   if(!ob||typeof S==="undefined"||!S||!S.priceAlerts||S.priceAlerts.enabled===false||S.priceAlerts.toastOnOrder===false)return null;
   const info=prodMarketRateInfo(ob.product);
   if(info&&info.breached&&typeof window.saasToast==="function"){
-    window.saasToast(info.alertMsg,info.level==="no"?"no":"wa",5800,{label:"Voir alertes prix",href:"#prod||"});
+    window.saasToast(info.alertMsg,info.level==="no"?"crit":"wa",5800,{label:"Voir alertes prix",href:"#prod||"});
   }
   return info;
 };
@@ -7110,7 +7163,8 @@ const all=P.flatMap((p,i)=>p[1].map((_,j)=>i+"."+j)),d=all.filter(x=>S.chk[x]).l
 return`<div class="bar"><h2>Procédures et checklists</h2><span class="mut">${d}/${all.length} faits</span></div><div class="pg"><i style="width:${d/all.length*100}%"></i></div><div class="card" style="margin-top:12px">${P.map((p,i)=>`<details ${i==0?"open":""}><summary>${p[0]} (${p[1].filter((_,j)=>S.chk[i+"."+j]).length}/${p[1].length})</summary>${p[1].map((t,j)=>`<label class="chk ${S.chk[i+"."+j]?"on":""}"><input type="checkbox" data-c="${i}.${j}" ${S.chk[i+"."+j]?"checked":""}><span>${t}</span></label>`).join("")}<label>Notes<textarea data-note="${i}" rows="2">${esc((S.chkNote||{})[i]||"")}</textarea></label></details>`).join("")}</div>`},
 plan(){return`<div class="bar"><h2>Plan d’action 90 jours</h2></div><div class="two">${[["Jours 1 à 30","Observer les prix, choisir 2 ou 3 produits, premiers contacts fournisseurs et clients.","Marché compris, premiers liens établis"],["Jours 31 à 60","Achats tests, mise en place des contrôles qualité et du suivi de stock.","Procédures opérationnelles en place"],["Jours 61 à 90","Calculs de rentabilité, suivi de trésorerie et ajustements.","Activité sous contrôle et rentable"]].map(p=>`<div class="card"><h3>${p[0]}</h3><p>${p[1]}</p><p class="mut">Résultat attendu : ${p[2]}</p></div>`).join("")}</div>
 <div class="card tw"><h3>Formules de gestion utilisées</h3><table><tr><th>Indicateur</th><th>Calcul</th></tr><tr><td>Freinte de route</td><td>Poids attendu − Poids reçu (écart de pesée déjà absent du reçu, jamais soustrait une 2<sup>e</sup> fois)</td></tr><tr><td>Poids net disponible</td><td>Poids reçu − Pertes déclarées après réception</td></tr><tr><td>Marge brute</td><td>CA − coût des marchandises vendues</td></tr><tr><td>Taux de marge brute</td><td>(CA − CMV) ÷ CA, objectif 15 % ou plus</td></tr><tr><td>Prix de revient</td><td>(achat + décorticage + transport + triage + manutention) ÷ net disponible</td></tr><tr><td>Seuil de rentabilité (lot / mois)</td><td>Coût total lot ÷ (Prix vente/kg − Frais livr./kg) · ou Charges fixes ÷ Taux de marge brute</td></tr><tr><td>Créances</td><td>Montant facturé − encaissé</td></tr><tr><td>Bénéfice net</td><td>Marge brute − frais de livraison</td></tr><tr><td>Trésorerie estimée</td><td>Départ + encaissements − paiements fournisseurs − frais de livraison</td></tr></table></div>
-<div class="card tw" style="margin-top:12px"><h3>Ajustement prix des lots (modes &amp; arrondi)</h3><table><tr><th>Option</th><th>Rôle, formule et exemple avant / après</th></tr><tr><td><b>Mode · Variation en % (marché)</b></td><td>Hausse ou baisse proportionnelle selon le marché. <code>Nouveau prix = Prix actuel × (1 + Variation % ÷ 100)</code>. Ex. : 1 500 Ar/kg avec +10 % → <b>1 650 Ar/kg</b> (avec −10 % → <b>1 350 Ar/kg</b>).</td></tr><tr><td><b>Mode · Variation fixe (Ar/kg)</b></td><td>Ajoute ou retranche un écart fixe en Ar/kg. <code>Nouveau prix = max(0 ; Prix actuel + Écart)</code>. Ex. : 1 500 Ar/kg avec +150 Ar/kg → <b>1 650 Ar/kg</b> (avec −200 → <b>1 300 Ar/kg</b>).</td></tr><tr><td><b>Mode · Nouveau prix unitaire (Ar/kg)</b></td><td>Remplace le prix actuel par un tarif unique cible. <code>Nouveau prix = max(0 ; Prix cible)</code>. Ex. : lots à 1 420 et 1 580 Ar/kg avec cible 1 500 → tous à <b>1 500 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Exact (1 Ar)</b></td><td>Conserve le prix calculé à l’ariary près. <code>round(Prix brut ÷ 1) × 1</code>. Ex. : 1 280,29 Ar/kg → <b>1 280 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Palier de 5 Ar</b></td><td>Arrondit au multiple de 5 Ar le plus proche. <code>round(Prix brut ÷ 5) × 5</code>. Ex. : 1 283 Ar/kg → <b>1 285 Ar/kg</b> ; 1 282 Ar/kg → <b>1 280 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Palier de 10 Ar</b></td><td>Arrondit au multiple de 10 Ar le plus proche. <code>round(Prix brut ÷ 10) × 10</code>. Ex. : 1 524 Ar/kg → <b>1 520 Ar/kg</b> ; 1 526 Ar/kg → <b>1 530 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Palier de 50 Ar</b></td><td>Arrondit au multiple de 50 Ar le plus proche. <code>round(Prix brut ÷ 50) × 50</code>. Ex. : 1 520 Ar/kg → <b>1 500 Ar/kg</b> ; 1 530 Ar/kg → <b>1 550 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Palier de 100 Ar</b></td><td>Arrondit au multiple de 100 Ar le plus proche. <code>round(Prix brut ÷ 100) × 100</code>. Ex. : 1 540 Ar/kg → <b>1 500 Ar/kg</b> ; 1 560 Ar/kg → <b>1 600 Ar/kg</b>.</td></tr></table></div>`}};
+<div class="card tw" style="margin-top:12px"><h3>Ajustement prix des lots (modes &amp; arrondi)</h3><table><tr><th>Option</th><th>Rôle, formule et exemple avant / après</th></tr><tr><td><b>Mode · Variation en % (marché)</b></td><td>Hausse ou baisse proportionnelle selon le marché. <code>Nouveau prix = Prix actuel × (1 + Variation % ÷ 100)</code>. Ex. : 1 500 Ar/kg avec +10 % → <b>1 650 Ar/kg</b> (avec −10 % → <b>1 350 Ar/kg</b>).</td></tr><tr><td><b>Mode · Variation fixe (Ar/kg)</b></td><td>Ajoute ou retranche un écart fixe en Ar/kg. <code>Nouveau prix = max(0 ; Prix actuel + Écart)</code>. Ex. : 1 500 Ar/kg avec +150 Ar/kg → <b>1 650 Ar/kg</b> (avec −200 → <b>1 300 Ar/kg</b>).</td></tr><tr><td><b>Mode · Nouveau prix unitaire (Ar/kg)</b></td><td>Remplace le prix actuel par un tarif unique cible. <code>Nouveau prix = max(0 ; Prix cible)</code>. Ex. : lots à 1 420 et 1 580 Ar/kg avec cible 1 500 → tous à <b>1 500 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Exact (1 Ar)</b></td><td>Conserve le prix calculé à l’ariary près. <code>round(Prix brut ÷ 1) × 1</code>. Ex. : 1 280,29 Ar/kg → <b>1 280 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Palier de 5 Ar</b></td><td>Arrondit au multiple de 5 Ar le plus proche. <code>round(Prix brut ÷ 5) × 5</code>. Ex. : 1 283 Ar/kg → <b>1 285 Ar/kg</b> ; 1 282 Ar/kg → <b>1 280 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Palier de 10 Ar</b></td><td>Arrondit au multiple de 10 Ar le plus proche. <code>round(Prix brut ÷ 10) × 10</code>. Ex. : 1 524 Ar/kg → <b>1 520 Ar/kg</b> ; 1 526 Ar/kg → <b>1 530 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Palier de 50 Ar</b></td><td>Arrondit au multiple de 50 Ar le plus proche. <code>round(Prix brut ÷ 50) × 50</code>. Ex. : 1 520 Ar/kg → <b>1 500 Ar/kg</b> ; 1 530 Ar/kg → <b>1 550 Ar/kg</b>.</td></tr><tr><td><b>Arrondi · Palier de 100 Ar</b></td><td>Arrondit au multiple de 100 Ar le plus proche. <code>round(Prix brut ÷ 100) × 100</code>. Ex. : 1 540 Ar/kg → <b>1 500 Ar/kg</b> ; 1 560 Ar/kg → <b>1 600 Ar/kg</b>.</td></tr></table></div>
+<div class="card tw" style="margin-top:12px"><div class="bar" style="margin-bottom:8px"><h3>Notification, son et Badges › Toasts et alertes</h3><button type="button" class="btn g s" data-go="@settings|no">Ouvrir Notification, son et Badges</button></div><table><tr><th>Réglage</th><th>Rôle et comportement</th></tr><tr><td><b>Interrupteur général (Mode silencieux)</b></td><td>Active ou coupe immédiatement tous les sons des toasts et alertes. Même en mode silencieux, chaque toast conserve son texte, son icône et sa couleur sémantique.</td></tr><tr><td><b>Curseur de volume</b></td><td>Règle le niveau sonore de 0 % à 100 % avec application immédiate et enregistrement dans le navigateur.</td></tr><tr><td><b>Son par type &amp; bouton « Tester »</b></td><td>Choisit un signal distinct (3 variantes) pour chacun des 5 types : <b>Succès</b>, <b>Erreur</b>, <b>Avertissement</b>, <b>Information</b> et <b>Alerte critique</b>, avec écoute et aperçu instantané via « Tester ».</td></tr><tr><td><b>Interrupteurs par type</b></td><td>Active ou coupe individuellement le son d’une catégorie (ex. garder Erreur et Alerte critique actifs tout en coupant Information).</td></tr><tr><td><b>Durée d’affichage</b></td><td>Définit combien de temps chaque toast reste affiché à l’écran (de 2 s à 10 s).</td></tr><tr><td><b>Position à l’écran</b></td><td>Place la pile de toasts en bas ou en haut (droite, gauche ou centré), adaptée automatiquement aux écrans mobiles.</td></tr><tr><td><b>Toasts max. affichés</b></td><td>Limite le nombre maximal de toasts visibles simultanément (1 à 8) ; les plus anciens sont fermés automatiquement.</td></tr><tr><td><b>Réinitialiser</b></td><td>Rétablit en un clic les valeurs par défaut de la section Toasts et alertes.</td></tr><tr><td><b>Autoplay &amp; anti-chevauchement</b></td><td>L’audio s’active après la première interaction utilisateur ; lors d’alertes groupées, les doublons sont filtrés et une seule voix sonore joue proprement sans chevauchement.</td></tr></table></div>`}};
 /* rendu */
 let dashHypsOpen=false;
 window.__renderNav=function(){const nav=document.getElementById("nav");if(!nav)return;const isGrouped=(document.documentElement.dataset.sbs||"grouped")==="grouped";if(isGrouped&&typeof window.tsbRender==="function"){window.tsbRender();if(typeof syncActiveLinks==="function")syncActiveLinks();return}document.body.classList.remove("tsb-ready");nav.classList.remove("tsb");nav.dataset.navMode="flat";const pop=document.getElementById("tsb-pop");if(pop){pop.hidden=true;pop.innerHTML=""}const mb=document.getElementById("tsb-mob-nav");if(mb)mb.innerHTML="";const brandHtml=typeof window.__brandFlatHtml==="function"?window.__brandFlatHtml():'<div class="nbrand" role="presentation"><span class="nbrand-logo" aria-hidden="true"></span><span class="nbrand-txt"></span></div>';nav.innerHTML=brandHtml+TABS.filter(t=>tabOk(t[0])).map(t=>`<button role="tab" data-tab="${t[0]}" aria-label="${t[1]}" aria-selected="${t[0]==tab}"${t[0]==tab?' aria-current="page" class="is-active"':""}><svg class="ni" viewBox="0 0 24 24">${IC[t[0]]||""}</svg><span>${t[1]}</span></button>`).join("");if(typeof audBadge==="function")audBadge();if(typeof window.syncStkNavBadge==="function")window.syncStkNavBadge();if(typeof window.__brandSync==="function")window.__brandSync();if(typeof syncActiveLinks==="function")syncActiveLinks();window.dispatchEvent(new Event("nv-update"))};
@@ -7245,7 +7299,7 @@ function R(a){if(R._in){R._again=a||R._again||false;return}R._in=true;try{if(!ta
 m.querySelectorAll(".card[id^=\"o-\"]>.fx,.card[id^=\"d-\"]>.fx").forEach(f=>{const c=f.querySelector(".fxs.is-step-just-done")||f.querySelector(".fxs.cur");if(c)f.scrollLeft=Math.max(0,c.offsetLeft-(f.clientWidth-c.offsetWidth)/2)});
 if(typeof syncActiveLinks==="function")syncActiveLinks();
 const sl=document.querySelector("#nav .tsb-item[aria-selected=true], #nav [aria-selected=true]");if(sl)sl.scrollIntoView({inline:"nearest",block:"nearest"});scrollTo(0,y);if(scr){const e=document.getElementById(hl);if(e)e.scrollIntoView({block:"center"});scr=false}
-const A=alerts().filter(x=>x[0]!="ok").length,b=$("#bn");b.textContent=A;b.hidden=!A;audBadge();if(typeof window.syncStkNavBadge==="function")window.syncStkNavBadge();if(typeof window.__syncHdrBtnStates==="function")window.__syncHdrBtnStates();refreshWins();hBack();if(typeof window.__syncGfStock==="function")window.__syncGfStock();if(typeof window.__mountTreCharts==="function")window.__mountTreCharts();if(typeof window.__mountBfrChart==="function")window.__mountBfrChart();if(typeof window.__mountOrdLotCostChart==="function")window.__mountOrdLotCostChart();if(typeof window.__syncOpsMarginCalc==="function")window.__syncOpsMarginCalc(tab);if(typeof window.__syncConsultUi==="function")window.__syncConsultUi();if(typeof window.__hideAppLoader==="function")window.__hideAppLoader()}finally{R._in=false;if(R._again!==undefined){const nx=R._again;R._again=undefined;R(nx)}}}
+const allAl=alerts(),A=allAl.filter(x=>x[0]!="ok").length,b=$("#bn");b.textContent=A;b.hidden=!A;if(typeof window.__checkNewCriticalAlerts==="function")window.__checkNewCriticalAlerts(allAl);audBadge();if(typeof window.syncStkNavBadge==="function")window.syncStkNavBadge();if(typeof window.__syncHdrBtnStates==="function")window.__syncHdrBtnStates();refreshWins();hBack();if(typeof window.__syncGfStock==="function")window.__syncGfStock();if(typeof window.__mountTreCharts==="function")window.__mountTreCharts();if(typeof window.__mountBfrChart==="function")window.__mountBfrChart();if(typeof window.__mountOrdLotCostChart==="function")window.__mountOrdLotCostChart();if(typeof window.__syncOpsMarginCalc==="function")window.__syncOpsMarginCalc(tab);if(typeof window.__syncConsultUi==="function")window.__syncConsultUi();if(typeof window.__hideAppLoader==="function")window.__hideAppLoader()}finally{R._in=false;if(R._again!==undefined){const nx=R._again;R._again=undefined;R(nx)}}}
 const fld=(l,k,v,t="text",x="")=>t=="number"?`<label>${l}<input name="${k}" type="text" inputmode="decimal" autocomplete="off" data-num data-money value="${esc(nf(v))}" ${x}></label>`:`<label>${l}<input name="${k}" type="${t}" value="${esc(v)}" ${x}></label>`;
 const sel=(l,k,v,o)=>`<label>${l}<select name="${k}">${o.map(([a,b])=>`<option value="${a}" ${a==v?"selected":""}>${esc(b)}</option>`).join("")}</select></label>`;
 const tsel=v=>sel("Camion et chauffeur (facultatif)","tid",v||0,[[0,"Non défini"],...S.trans.map(t=>[t.id,tLab(t)])]);
@@ -8766,7 +8820,7 @@ if(anc&&!anc.closest("[data-go],[data-tab],[data-fc],[data-lf]")){
 }
 if(e.target.closest&&e.target.closest("[data-fin-ordhist],[data-fin-ordexpall],[data-rel-one]"))return;
 const b=e.target.closest("[data-a],[data-tab],[data-go],[data-fc],[data-ff],[data-lf],[data-hsc],[data-gfs],[data-scs]");if(!b)return;
-if(b.dataset.go){const[t,s,i]=b.dataset.go.split("|");if(b.dataset.gq!==undefined)qq[b.dataset.gqk||"ord"]=b.dataset.gq;if(t=="@g"){openPn("g",s);return}if(t=="@m"){mcat=s||"pro";openPn("m");return}if(t=="@t"){openPn("t");return}if(t=="@a"){openPn("a");return}if(t=="@s"){openPn("s");return}if(t=="@settings"&&typeof window.openSettings==="function"){window.openSettings();return}const w0=b.closest(".win");if(w0&&!w0.classList.contains("stpn")&&(innerWidth<900||w0.classList.contains("dock")||b.dataset.gw!==undefined))closeWin(w0.dataset.m);if(b.dataset.gx!==undefined)gf="all";tab=t;if(t=="fc"&&s)fcs=s;if(t=="liv")lf=s||"all";hl=i||"";if(/^o-\d+$/.test(hl))oxp.add(+hl.slice(2));if(/^d-\d+$/.test(hl))dxp.add(+hl.slice(2));scr=!!hl;setAppHash(true);R(true);if(!hl)scrollTo(0,0);return}
+if(b.dataset.go){const[t,s,i]=b.dataset.go.split("|");if(b.dataset.gq!==undefined)qq[b.dataset.gqk||"ord"]=b.dataset.gq;if(t=="@g"){openPn("g",s);return}if(t=="@m"){mcat=s||"pro";openPn("m");return}if(t=="@t"){openPn("t");return}if(t=="@a"){openPn("a");return}if(t=="@s"){openPn("s");return}if(t=="@settings"&&typeof window.openSettings==="function"){window.openSettings(s||undefined);return}const w0=b.closest(".win");if(w0&&!w0.classList.contains("stpn")&&(innerWidth<900||w0.classList.contains("dock")||b.dataset.gw!==undefined))closeWin(w0.dataset.m);if(b.dataset.gx!==undefined)gf="all";tab=t;if(t=="fc"&&s)fcs=s;if(t=="liv")lf=s||"all";hl=i||"";if(/^o-\d+$/.test(hl))oxp.add(+hl.slice(2));if(/^d-\d+$/.test(hl))dxp.add(+hl.slice(2));scr=!!hl;setAppHash(true);R(true);if(!hl)scrollTo(0,0);return}
 if(b.dataset.fc){fcs=b.dataset.fc;hl="";setAppHash(true);R();return}
 if(b.dataset.scs!==undefined){scs=scs==+b.dataset.scs?0:+b.dataset.scs;R();return}if(b.dataset.gfs!==undefined){gf=gf==b.dataset.gfs?"all":b.dataset.gfs;R();return}if(b.dataset.ff){ff=b.dataset.ff;R();return}if(b.dataset.lf){lf=b.dataset.lf;setAppHash(true);R();return}if(b.dataset.hsc){S.hs.sc=b.dataset.hsc;save();R();return}
 if(b.dataset.tab){if(b.dataset.fcs)fcs=b.dataset.fcs;tab=b.dataset.tab;hl="";setAppHash(true);R(true);scrollTo(0,0);return}
@@ -8968,7 +9022,8 @@ GL.push(
 ["Sauvegarde et restauration JSON","Exportation complète de l’activité au format JSON (hors code PIN) et restauration sécurisée par code de sécurité, avec création automatique d’un point de restauration avant réinitialisation.",["Ouvrir Sauvegarde et restauration depuis le menu utilisateur ou Fiabilité et équipe","Copier le texte JSON dans un fichier sûr hors de l’appareil","Pour restaurer, coller la sauvegarde et saisir le code de sécurité"],()=>S.bkd?"Dernière sauvegarde : "+dfr(S.bkd):"Aucune sauvegarde récente","@settings"],
 ["Filtres globaux et recherche rapide (Ctrl+K)","Barre de filtres transversale (catégorie Grains/Épices, produit, niveau de stock, période personnalisée) appliquée en temps réel aux vues, couplée à la recherche rapide (Ctrl+K) dans toute l’application.",["Utiliser la barre de filtres sous l’en-tête pour isoler une catégorie, un produit ou une période","Appuyer sur Ctrl+K (ou cliquer sur la loupe) pour chercher un lot, client, fournisseur ou terme du glossaire","Réinitialiser les filtres d’un clic pour revenir à la vue globale"],()=>"Filtre actif : "+(gf&&gf!="all"?gf:"Tous produits"),"dash||"],
 ["Ajustement prix des lots (modes & arrondi)","Outil de la vue Commandes / Opérations permettant de réévaluer en masse le prix d’achat unitaire (Ar/kg) de lots non encore livrés selon deux réglages : (1) Mode d’ajustement : « Variation en % (marché) » applique Prix × (1 + % ÷ 100) (ex. 1 500 Ar/kg avec +10 % → 1 650 Ar/kg) ; « Variation fixe (Ar/kg) » applique max(0 ; Prix + Écart) (ex. 1 500 + 150 → 1 650 Ar/kg) ; « Nouveau prix unitaire (Ar/kg) » remplace directement par max(0 ; Prix cible) (ex. 1 420 et 1 580 → 1 500 Ar/kg). (2) Arrondir le prix : applique round(Prix brut ÷ Palier) × Palier : Exact (1 Ar : 1 280,29 → 1 280 Ar), Palier de 5 Ar (1 283 → 1 285 Ar), Palier de 10 Ar (1 524 → 1 520 Ar), Palier de 50 Ar (1 530 → 1 550 Ar), ou Palier de 100 Ar (1 560 → 1 600 Ar).",["Ouvrir Commandes puis cliquer sur « Ajustement prix des lots »","Choisir le Mode d’ajustement et consulter l’infobulle (?) ou l’aperçu immédiat sur le prix","Choisir le palier d’arrondi (1, 5, 10, 50 ou 100 Ar) puis cocher les lots non livrés à réévaluer","Valider avec « Appliquer » après vérification du delta de revient et de valorisation"],()=>{const ul=(S.orders||[]).filter(o=>typeof dl==="function"&&dl(o).length===0).length;return ul+" lot(s) non livré(s) éligible(s)"},"ord||"],
-["Thème personnalisé, mode clair/sombre et paramètres","Personnalisation visuelle complète : palette HSL (teinte, saturation, luminosité du site et du fond), bascule mode clair / mode sombre dans la barre supérieure et Paramètres du site (navigation, en-tête, typographie, accessibilité, langue).",["Cliquer sur l’icône Palette (Thème personnalisé) pour choisir une palette ou ajuster les curseurs HSL","Cliquer sur le bouton Mode clair / Mode sombre dans la barre supérieure pour basculer instantanément","Ouvrir le menu utilisateur › Paramètres du site pour configurer l’interface et l’accessibilité"],()=>((S.th&&S.th.bl<50)?"Mode sombre":"Mode clair")+" · Teinte "+(S.th&&S.th.h!=null?S.th.h:212)+"°","@t"]
+["Thème personnalisé, mode clair/sombre et paramètres","Personnalisation visuelle complète : palette HSL (teinte, saturation, luminosité du site et du fond), bascule mode clair / mode sombre dans la barre supérieure et Paramètres du site (navigation, en-tête, typographie, accessibilité, Notification, son et Badges, langue).",["Cliquer sur l’icône Palette (Thème personnalisé) pour choisir une palette ou ajuster les curseurs HSL","Cliquer sur le bouton Mode clair / Mode sombre dans la barre supérieure pour basculer instantanément","Ouvrir le menu utilisateur › Paramètres du site pour configurer l’interface, les sons et l’accessibilité"],()=>((S.th&&S.th.bl<50)?"Mode sombre":"Mode clair")+" · Teinte "+(S.th&&S.th.h!=null?S.th.h:212)+"°","@t"],
+["Notification, son et Badges : toasts et alertes","Onglet des Paramètres du site regroupant les sons et l’affichage des toasts et alertes, les notifications automatiques par e-mail (Stock & Budgets), le service SMS automatique et l’apparence des badges. Réglages de la section « Toasts et alertes » : (1) Interrupteur général (Mode silencieux) : active ou coupe tous les sons ; les toasts conservent toujours leur texte, icône et couleur sémantique. (2) Curseur de volume : règle l’intensité sonore de 0 % à 100 %. (3) Choix du son par type et bouton « Tester » : attribue une tonalité Web Audio distincte (3 variantes) à chacun des 5 types (Succès, Erreur, Avertissement, Information, Alerte critique) sans doublon ni chevauchement lors d’alertes simultanées, activée après la première interaction utilisateur. (4) Interrupteurs par type : active ou coupe séparément chaque catégorie de son. (5) Durée d’affichage : choisit la durée de visibilité à l’écran (2 s à 10 s). (6) Position à l’écran : place les toasts (bas/haut, gauche/centre/droite). (7) Nombre maximal de toasts affichés : limite la file visible simultanément (1 à 8). (8) Bouton « Réinitialiser » : restaure les réglages par défaut. Tous ces paramètres sont enregistrés localement et appliqués immédiatement, en respectant prefers-reduced-motion et le thème actif.",["Ouvrir Menu utilisateur › Paramètres du site › onglet « Notification, son et Badges »","Ajuster l’interrupteur général (ou Mode silencieux) et le curseur de volume","Choisir un son et cliquer sur « Tester » pour Succès, Erreur, Avertissement, Information et Alerte critique","Régler durée, position et nombre maximal de toasts, ou cliquer sur « Réinitialiser »"],()=>{const ts=window.__toastSoundApi&&window.__toastSoundApi.get();if(!ts)return"Paramètres actifs";return(!ts.enabled||ts.volume<=0)?"Mode silencieux · "+ts.maxToasts+" toasts max":"Volume "+ts.volume+" % · "+Math.round(ts.durationMs/100)/10+" s · "+ts.maxToasts+" toasts max"},"@settings|no"]
 );
 
 /* ===== Onglet Trésorerie (détail, scénarios, graphique interactif) ===== */
@@ -9429,6 +9484,10 @@ e.preventDefault()},{passive:false});
     S.deliv.forEach(d=>H.push(["Livraison",d.client+" · "+n(d.kg)+" kg",d.date+" · reste "+f(rest(d)),"liv||d-"+d.id,[d.client,d.date,d.kg].join(" ")]));
     GL.forEach(g=>H.push(["Glossaire",g[0],g[1].slice(0,72)+"…","@g|"+g[0],g[0]+" "+g[1]+" "+g[2].join(" ")]));
     TABS.forEach(t=>H.push(["Page",t[1],"Ouvrir l’onglet "+t[1],t[0]+"||",t[1]+" "+t[0]]));
+    [["Notification, son et Badges","Toasts et alertes, sons, mode silencieux, volume, e-mails, SMS et badges","@settings|no","parametre settings notification son badges toast alerte volume silencieux duree position max email sms"],
+     ["Toasts et alertes (Notification, son et Badges)","Sons par type, mode silencieux, volume, durée, position, max toasts, réinitialiser","@settings|no","toasts alertes sons audio mode silencieux volume succes erreur avertissement information alerte critique tester duree position reinitialiser"],
+     ["Paramètres du site","Apparence, logo, typographie, contraste, Notification, son et Badges, sécurité","@settings|ap","parametres site theme apparence logo typographie contraste accessibilite notification son badges regional securite mode consultation"]
+    ].forEach(([lbl,desc,go,kw])=>H.push(["Paramètre",lbl,desc,go,lbl+" "+desc+" "+kw]));
     const toks=fq.split(/\s+/).filter(Boolean);
     const matches=H.filter(h=>{const hay=fold(h[4]);return toks.every(tk=>hay.includes(tk))}).slice(0,30);
     return {items:matches,emptyQuery:false};
@@ -9724,6 +9783,10 @@ S.prods.forEach(p=>H.push(["Produit",p.name,prodTxt(p)||"Aucune étape de traite
 S.trans.forEach(t=>H.push(["Transporteur",t.truck+" · "+t.driver,t.tel,"tp||",[t.truck,t.driver,t.tel,t.cin].join(" ")]));
 S.deliv.forEach(d=>H.push(["Livraison",d.client+" · "+n(d.kg)+" kg",d.date+" · reste "+f(rest(d)),"liv||d-"+d.id,[d.client,d.date,d.kg].join(" ")]));
 GL.forEach(g=>H.push(["Glossaire",g[0],g[1].slice(0,70)+"…","@g|"+g[0],g[0]+" "+g[1]+" "+g[2].join(" ")]));
+[["Notification, son et Badges","Toasts et alertes, sons, mode silencieux, volume, e-mails, SMS et badges","@settings|no","parametres notification son badges toasts alertes volume silencieux duree position email sms"],
+ ["Toasts et alertes (Notification, son et Badges)","Sons par type, tester, mode silencieux, durée, position et nombre maximal","@settings|no","toasts alertes sons audio mode silencieux volume succes erreur avertissement information alerte critique tester duree position reinitialiser"],
+ ["Paramètres du site","Ouvrir les paramètres de l’application","@settings|ap","parametres site theme apparence logo typographie contraste notification son badges securite"]
+].forEach(([lbl,desc,go,kw])=>H.push(["Paramètre",lbl,desc,go,lbl+" "+desc+" "+kw]));
 const r=H.filter(h=>h[4].toLowerCase().includes(q)).slice(0,40);return r.map(h=>`<div class="al lk" role="link" tabindex="0" data-go="${esc(h[3])}"><span class="pill">${h[0]}</span><span style="flex:1"><b>${esc(h[1])}</b><br><span class="mut">${esc(h[2])}</span></span></div>`).join("")||'<p class="mut">Aucun résultat pour « '+esc(q)+' ».</p>'}
 $("#bm").onclick=()=>togglePn("m");$("#ba").onclick=()=>togglePn("a");$("#bg").onclick=()=>togglePn("g");
 document.addEventListener("pointerdown",e=>{if(e.target.closest(".win,#stwin,#bs,#bs-pop,#bt,#ba,#bm,#bg,dialog")||document.querySelector("dialog[open]"))return;Object.keys(WM).forEach(k=>{const w=WM[k];if(!w.el.hidden&&w.el.classList.contains("dock")&&!w.el.classList.contains("stpn"))closeWin(k)})},true);
@@ -10017,7 +10080,13 @@ document.addEventListener("mouseout",e=>{if(e.target.closest&&e.target.closest(s
     weekly_alerts:{
       title:"Alertes e-mail hebdomadaires",
       desc:"Prépare chaque semaine un récapitulatif structuré des produits en stock critique et des créances clients en attente.",
-      actionLabel:"Configurer les alertes →",
+      actionLabel:"Notification, son et Badges →",
+      fn:()=>{if(typeof window.openSettings==="function")window.openSettings("no")}
+    },
+    toast_sound:{
+      title:"Notification, son et Badges › Toasts et alertes",
+      desc:"Réglez le mode silencieux, le volume, le son de chacun des 5 types (Succès, Erreur, Avertissement, Information, Alerte critique), la durée, la position et le nombre maximal affiché.",
+      actionLabel:"Ouvrir Notification, son et Badges →",
       fn:()=>{if(typeof window.openSettings==="function")window.openSettings("no")}
     },
     ops_margin_calc:{
@@ -10141,7 +10210,8 @@ document.addEventListener("mouseout",e=>{if(e.target.closest&&e.target.closest(s
     {t:"Journal d’audit et historique des modifications",m:["journal d'audit"]},
     {t:"Traçabilité des lots, seuils personnalisés et notifications",m:["date de peremption","peremption"]},
     {t:"Alertes prix marché (grains & épices)",m:["alertes prix marche","cours marche","surveillance des prix marche","plafond max","plancher min"]},
-    {t:"Ajustement prix des lots (modes & arrondi)",m:["ajustement groupe des prix","ajustement prix des lots","mode d'ajustement","arrondi du prix","arrondir le prix","variation en %","variation fixe"]}
+    {t:"Ajustement prix des lots (modes & arrondi)",m:["ajustement groupe des prix","ajustement prix des lots","mode d'ajustement","arrondi du prix","arrondir le prix","variation en %","variation fixe"]},
+    {t:"Notification, son et Badges : toasts et alertes",m:["notification, son et badges","toasts et alertes","mode silencieux","volume general des sons","toasts max. affiches","duree d'affichage","position a l'ecran"]}
   ];
 
   function extractLabelText(el){
@@ -13053,34 +13123,132 @@ main#m .card.tw tr:hover td {
   z-index: 2000;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
-  max-width: min(380px, calc(100vw - 24px));
+  max-width: min(400px, calc(100vw - 24px));
   pointer-events: none;
 }
+#saas-toasts[data-pos="br"] { right: 20px; bottom: 20px; left: auto; top: auto; transform: none; align-items: flex-end; }
+#saas-toasts[data-pos="bl"] { left: 20px; bottom: 20px; right: auto; top: auto; transform: none; align-items: flex-start; }
+#saas-toasts[data-pos="tr"] { right: 20px; top: calc(64px + env(safe-area-inset-top, 0px)); left: auto; bottom: auto; transform: none; align-items: flex-end; }
+#saas-toasts[data-pos="tl"] { left: 20px; top: calc(64px + env(safe-area-inset-top, 0px)); right: auto; bottom: auto; transform: none; align-items: flex-start; }
+#saas-toasts[data-pos="tc"] { left: 50%; top: calc(64px + env(safe-area-inset-top, 0px)); right: auto; bottom: auto; transform: translateX(-50%); align-items: center; }
+#saas-toasts[data-pos="bc"] { left: 50%; bottom: 20px; right: auto; top: auto; transform: translateX(-50%); align-items: center; }
 @media (max-width: 899px) {
-  #saas-toasts { bottom: 82px; right: 12px; }
+  #saas-toasts,
+  #saas-toasts[data-pos="br"] { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); right: 12px; left: auto; top: auto; transform: none; }
+  #saas-toasts[data-pos="bl"] { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); left: 12px; right: auto; top: auto; transform: none; }
+  #saas-toasts[data-pos="bc"] { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); left: 50%; right: auto; top: auto; transform: translateX(-50%); }
+  #saas-toasts[data-pos="tr"] { top: calc(58px + env(safe-area-inset-top, 0px)); right: 12px; left: auto; bottom: auto; transform: none; }
+  #saas-toasts[data-pos="tl"] { top: calc(58px + env(safe-area-inset-top, 0px)); left: 12px; right: auto; bottom: auto; transform: none; }
+  #saas-toasts[data-pos="tc"] { top: calc(58px + env(safe-area-inset-top, 0px)); left: 50%; right: auto; bottom: auto; transform: translateX(-50%); }
 }
 .saas-toast {
   pointer-events: auto;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  padding: 11px 14px;
+  padding: 11px 12px;
   border-radius: var(--saas-r-md);
   background: var(--dlg);
   color: var(--ink);
   border: 1px solid var(--saas-bd-h);
+  border-left-width: 4px;
   box-shadow: var(--saas-sh-md);
   font-size: calc(13px * var(--font-scale, 1));
   font-weight: 600;
+  line-height: 1.4;
+  max-width: 100%;
   animation: saasToastIn .2s cubic-bezier(.16, 1, .3, 1) both;
 }
-.saas-toast.ok { border-color: color-mix(in srgb, var(--ok) 45%, var(--saas-bd)); }
-.saas-toast.no { border-color: color-mix(in srgb, var(--no) 45%, var(--saas-bd)); color: var(--no); }
-.saas-toast.wa { border-color: color-mix(in srgb, var(--wa) 45%, var(--saas-bd)); }
+.saas-toast-ic {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--p);
+}
+.saas-toast-ic svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.saas-toast-msg {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.saas-toast-x {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: -2px -2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mut);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color .15s, color .15s;
+}
+.saas-toast-x:hover,
+.saas-toast-x:focus-visible {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
+}
+.saas-toast.ok { border-color: color-mix(in srgb, var(--ok) 45%, var(--saas-bd)); border-left-color: var(--ok); }
+.saas-toast.ok .saas-toast-ic { color: var(--ok); }
+.saas-toast.no { border-color: color-mix(in srgb, var(--no) 48%, var(--saas-bd)); border-left-color: var(--no); color: var(--no); }
+.saas-toast.no .saas-toast-ic { color: var(--no); }
+.saas-toast.wa { border-color: color-mix(in srgb, var(--wa) 48%, var(--saas-bd)); border-left-color: var(--wa); }
+.saas-toast.wa .saas-toast-ic { color: var(--wa); }
+.saas-toast.in { border-color: color-mix(in srgb, var(--in, var(--p)) 48%, var(--saas-bd)); border-left-color: var(--in, var(--p)); }
+.saas-toast.in .saas-toast-ic { color: var(--in, var(--p)); }
+.saas-toast.crit {
+  border: 1.5px solid var(--no);
+  border-left-width: 5px;
+  background: color-mix(in srgb, var(--no) 11%, var(--dlg));
+  color: var(--ink);
+}
+.saas-toast.crit .saas-toast-ic {
+  color: var(--no);
+  background: color-mix(in srgb, var(--no) 16%, transparent);
+}
+.saas-toast-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--no);
+  color: #fff;
+  font-size: calc(10.5px * var(--font-scale, 1));
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
 @keyframes saasToastIn {
   from { opacity: 0; transform: translateY(8px) scale(.97); }
   to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .saas-toast { animation: none !important; transition: none !important; }
+}
+html[data-st-nan="none"] .saas-toast,
+html.ra .saas-toast {
+  animation: none !important;
+  transition: none !important;
 }
 
 /* ---------- Modales, fenêtres secondaires & impression ---------- */
@@ -24185,27 +24353,381 @@ body.is-dash-dragging-any *{
   "use strict";
 
   /* ==========================================================================
-     1. SYSTÈME DE NOTIFICATIONS TOAST (remplace window.alert bloquant)
+     1. SYSTÈME DE NOTIFICATIONS TOAST & MOTEUR AUDIO WEB AUDIO API
      ========================================================================== */
+  const TOAST_SOUND_KEY = "gge-toast-sound-v1";
+  const TOAST_POSITIONS = [
+    ["br", "Bas droite"],
+    ["bl", "Bas gauche"],
+    ["tr", "Haut droite"],
+    ["tl", "Haut gauche"],
+    ["tc", "Haut centre"],
+    ["bc", "Bas centre"]
+  ];
+  const TOAST_DURATIONS = [
+    [2000, "2 secondes (rapide)"],
+    [3600, "3,6 secondes (par défaut)"],
+    [5000, "5 secondes"],
+    [7000, "7 secondes"],
+    [10000, "10 secondes (longue)"]
+  ];
+  const TOAST_SOUND_TYPES = [
+    { key: "ok", label: "Succès", sr: "Succès", sample: "Succès : opération enregistrée avec succès." },
+    { key: "no", label: "Erreur", sr: "Erreur", sample: "Erreur : impossible de valider cette opération." },
+    { key: "wa", label: "Avertissement", sr: "Avertissement", sample: "Avertissement : niveau de stock proche du seuil." },
+    { key: "in", label: "Information", sr: "Information", sample: "Information : affichage mis à jour." },
+    { key: "crit", label: "Alerte critique", sr: "Alerte critique", sample: "Alerte critique : rupture de stock ou dépassement détecté." }
+  ];
+  const TOAST_SOUND_PRESETS = {
+    ok: [
+      ["chime", "Carillon ascendant"],
+      ["soft_ping", "Double tintement doux"],
+      ["chord", "Accord majeur bref"]
+    ],
+    no: [
+      ["double_low", "Double tonalité basse"],
+      ["drop_buzz", "Descente grave nette"],
+      ["error_soft", "Signal erreur doux"]
+    ],
+    wa: [
+      ["amber_pulse", "Double impulsion ambrée"],
+      ["trill", "Trille d’attention"],
+      ["beep_mid", "Bip modéré"]
+    ],
+    in: [
+      ["crystal", "Note cristalline"],
+      ["bubble", "Bulle douce"],
+      ["ping", "Ping neutre"]
+    ],
+    crit: [
+      ["urgent_triad", "Triple alerte urgente"],
+      ["siren_short", "Signal binaire critique"],
+      ["alarm_bell", "Alarme nette"]
+    ]
+  };
+  const TOAST_ICONS = {
+    ok: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.8-5.2"/></svg>',
+    no: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>',
+    wa: '<svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    in: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="10.5" x2="12" y2="16"/><circle cx="12" cy="7.5" r=".7" fill="currentColor" stroke="none"/></svg>',
+    crit: '<svg viewBox="0 0 24 24"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12.5"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+  };
+
+  function defaultToastSoundCfg() {
+    return {
+      enabled: true,
+      volume: 70,
+      durationMs: 3600,
+      position: "br",
+      maxToasts: 4,
+      types: {
+        ok: { enabled: true, sound: "chime" },
+        no: { enabled: true, sound: "double_low" },
+        wa: { enabled: true, sound: "amber_pulse" },
+        in: { enabled: true, sound: "crystal" },
+        crit: { enabled: true, sound: "urgent_triad" }
+      }
+    };
+  }
+
+  function sanitizeToastSoundCfg(raw) {
+    const def = defaultToastSoundCfg();
+    const src = raw && typeof raw === "object" ? raw : {};
+    const validPos = TOAST_POSITIONS.some(p => p[0] === src.position) ? src.position : def.position;
+    const dur = Math.max(1500, Math.min(12000, Math.round(+src.durationMs || def.durationMs)));
+    const vol = Math.max(0, Math.min(100, Math.round(src.volume == null ? def.volume : +src.volume)));
+    const maxT = Math.max(1, Math.min(8, Math.round(+src.maxToasts || def.maxToasts)));
+    const types = {};
+    TOAST_SOUND_TYPES.forEach(t => {
+      const st = src.types && src.types[t.key] && typeof src.types[t.key] === "object" ? src.types[t.key] : {};
+      const presets = TOAST_SOUND_PRESETS[t.key] || [];
+      const snd = presets.some(p => p[0] === st.sound) ? st.sound : def.types[t.key].sound;
+      types[t.key] = {
+        enabled: st.enabled !== false,
+        sound: snd
+      };
+    });
+    return {
+      enabled: src.enabled !== false,
+      volume: Number.isFinite(vol) ? vol : def.volume,
+      durationMs: Number.isFinite(dur) ? dur : def.durationMs,
+      position: validPos,
+      maxToasts: Number.isFinite(maxT) ? maxT : def.maxToasts,
+      types
+    };
+  }
+
+  let toastSoundCfg = (() => {
+    try {
+      return sanitizeToastSoundCfg(JSON.parse(localStorage.getItem(TOAST_SOUND_KEY) || "null"));
+    } catch (_) {
+      return defaultToastSoundCfg();
+    }
+  })();
+
+  function saveToastSoundCfg() {
+    try {
+      localStorage.setItem(TOAST_SOUND_KEY, JSON.stringify(toastSoundCfg));
+    } catch (_) {}
+    applyToastHostCfg();
+  }
+
+  function applyToastHostCfg() {
+    const host = document.getElementById("saas-toasts");
+    if (host) {
+      host.dataset.pos = toastSoundCfg.position || "br";
+      while (host.children.length > (toastSoundCfg.maxToasts || 4)) {
+        host.firstElementChild.remove();
+      }
+    }
+  }
+
+  function normalizeToastTone(tone) {
+    const t = String(tone || "").trim().toLowerCase();
+    if (t === "crit" || t === "critical" || t === "alert") return "crit";
+    if (t === "no" || t === "err" || t === "error" || t === "danger") return "no";
+    if (t === "wa" || t === "warn" || t === "warning") return "wa";
+    if (t === "ok" || t === "success") return "ok";
+    if (t === "in" || t === "inf" || t === "info" || t === "") return "in";
+    return "in";
+  }
+
+  let audioCtx = null;
+  let audioUnlocked = false;
+  let activeVoice = null;
+  let lastSoundTs = 0;
+  let lastSoundTone = "";
+  const recentToastSig = new Map();
+  const recentSoundSig = new Map();
+
+  function getAudioCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) {
+      try {
+        audioCtx = new AC();
+      } catch (_) {
+        return null;
+      }
+    }
+    return audioCtx;
+  }
+
+  function unlockAudio() {
+    audioUnlocked = true;
+    const ctx = getAudioCtx();
+    if (ctx && ctx.state === "suspended") {
+      try { ctx.resume().catch(() => {}); } catch (_) {}
+    }
+  }
+
+  ["pointerdown", "keydown", "touchstart", "click"].forEach(ev => {
+    document.addEventListener(ev, unlockAudio, { capture: true, passive: true });
+  });
+
+  function stopActiveVoice() {
+    if (!activeVoice) return;
+    const v = activeVoice;
+    activeVoice = null;
+    try {
+      const ctx = v.ctx;
+      const now = ctx.currentTime;
+      v.master.gain.cancelScheduledValues(now);
+      v.master.gain.setValueAtTime(Math.max(0.0001, v.master.gain.value || 0.0001), now);
+      v.master.gain.exponentialRampToValueAtTime(0.0001, now + 0.018);
+      v.oscs.forEach(o => {
+        try { o.stop(now + 0.024); } catch (_) {}
+      });
+    } catch (_) {}
+  }
+
+  function getPresetPattern(tone, preset) {
+    switch (tone) {
+      case "ok":
+        if (preset === "soft_ping") return { wave: "sine", notes: [{ f: 784, d: 0.09, g: 0.5, t: 0 }, { f: 1046.5, d: 0.16, g: 0.58, t: 0.085 }] };
+        if (preset === "chord") return { wave: "triangle", notes: [{ f: 523.25, d: 0.18, g: 0.36, t: 0 }, { f: 659.25, d: 0.18, g: 0.34, t: 0.01 }, { f: 783.99, d: 0.2, g: 0.32, t: 0.02 }] };
+        return { wave: "triangle", notes: [{ f: 523.25, d: 0.08, g: 0.42, t: 0 }, { f: 659.25, d: 0.09, g: 0.46, t: 0.075 }, { f: 783.99, d: 0.15, g: 0.52, t: 0.15 }] };
+      case "no":
+        if (preset === "drop_buzz") return { wave: "triangle", notes: [{ f: 293.66, d: 0.11, g: 0.55, t: 0 }, { f: 220, d: 0.18, g: 0.6, t: 0.1 }] };
+        if (preset === "error_soft") return { wave: "sine", notes: [{ f: 329.63, d: 0.1, g: 0.5, t: 0 }, { f: 261.63, d: 0.16, g: 0.55, t: 0.11 }] };
+        return { wave: "triangle", notes: [{ f: 220, d: 0.1, g: 0.55, t: 0 }, { f: 174.61, d: 0.17, g: 0.62, t: 0.115 }] };
+      case "wa":
+        if (preset === "trill") return { wave: "sine", notes: [{ f: 440, d: 0.075, g: 0.46, t: 0 }, { f: 554.37, d: 0.075, g: 0.48, t: 0.085 }, { f: 440, d: 0.1, g: 0.45, t: 0.17 }] };
+        if (preset === "beep_mid") return { wave: "sine", notes: [{ f: 466.16, d: 0.16, g: 0.5, t: 0 }] };
+        return { wave: "triangle", notes: [{ f: 392, d: 0.08, g: 0.48, t: 0 }, { f: 392, d: 0.11, g: 0.52, t: 0.115 }] };
+      case "crit":
+        if (preset === "siren_short") return { wave: "triangle", notes: [{ f: 987.77, d: 0.08, g: 0.6, t: 0 }, { f: 698.46, d: 0.08, g: 0.56, t: 0.09 }, { f: 987.77, d: 0.08, g: 0.62, t: 0.18 }, { f: 698.46, d: 0.12, g: 0.56, t: 0.27 }] };
+        if (preset === "alarm_bell") return { wave: "triangle", notes: [{ f: 1046.5, d: 0.09, g: 0.6, t: 0 }, { f: 783.99, d: 0.09, g: 0.55, t: 0.105 }, { f: 1046.5, d: 0.13, g: 0.64, t: 0.21 }] };
+        return { wave: "triangle", notes: [{ f: 880, d: 0.075, g: 0.58, t: 0 }, { f: 698.46, d: 0.075, g: 0.56, t: 0.095 }, { f: 880, d: 0.13, g: 0.64, t: 0.19 }] };
+      case "in":
+      default:
+        if (preset === "bubble") return { wave: "sine", notes: [{ f: 587.33, d: 0.07, g: 0.4, t: 0 }, { f: 880, d: 0.11, g: 0.45, t: 0.065 }] };
+        if (preset === "ping") return { wave: "sine", notes: [{ f: 659.25, d: 0.13, g: 0.44, t: 0 }] };
+        return { wave: "sine", notes: [{ f: 880, d: 0.14, g: 0.44, t: 0 }] };
+    }
+  }
+
+  function playToastSound(tone, opts) {
+    const o = opts || {};
+    const t = normalizeToastTone(tone);
+    const typeCfg = toastSoundCfg.types[t] || toastSoundCfg.types.in;
+    if (!toastSoundCfg.enabled || toastSoundCfg.volume <= 0 || !typeCfg || !typeCfg.enabled) return false;
+    if (!o.forcePreview && !audioUnlocked) return false;
+    if (o.forcePreview) unlockAudio();
+
+    const nowMs = Date.now();
+    const sig = t + "|" + String(o.sig || o.msg || "");
+    if (!o.forcePreview) {
+      const prevSigTs = recentSoundSig.get(sig) || 0;
+      if (nowMs - prevSigTs < 900) return false;
+      const inBurst = nowMs - lastSoundTs < 260;
+      const critOverride = t === "crit" && lastSoundTone !== "crit";
+      if (inBurst && !critOverride) return false;
+      recentSoundSig.set(sig, nowMs);
+      if (recentSoundSig.size > 40) {
+        for (const [k, v] of recentSoundSig.entries()) {
+          if (nowMs - v > 4000) recentSoundSig.delete(k);
+        }
+      }
+    }
+
+    const ctx = getAudioCtx();
+    if (!ctx) return false;
+
+    const trigger = () => {
+      if (!o.forcePreview && ctx.state !== "running") return;
+      stopActiveVoice();
+      const vol = Math.max(0, Math.min(1, toastSoundCfg.volume / 100));
+      const master = ctx.createGain();
+      const maxGain = 0.24 * vol;
+      master.gain.setValueAtTime(maxGain, ctx.currentTime);
+      master.connect(ctx.destination);
+
+      const pat = getPresetPattern(t, typeCfg.sound);
+      const t0 = ctx.currentTime + 0.01;
+      const oscs = [];
+      let endAt = t0;
+      pat.notes.forEach(nt => {
+        const osc = ctx.createOscillator();
+        const ng = ctx.createGain();
+        osc.type = pat.wave || "sine";
+        osc.frequency.setValueAtTime(nt.f, t0 + nt.t);
+        const startT = t0 + nt.t;
+        const stopT = startT + nt.d;
+        ng.gain.setValueAtTime(0.0001, startT);
+        ng.gain.linearRampToValueAtTime(Math.max(0.05, nt.g || 0.45), startT + 0.012);
+        ng.gain.exponentialRampToValueAtTime(0.0001, stopT);
+        osc.connect(ng);
+        ng.connect(master);
+        osc.start(startT);
+        osc.stop(stopT + 0.015);
+        oscs.push(osc);
+        if (stopT + 0.02 > endAt) endAt = stopT + 0.02;
+      });
+      const voice = { ctx, master, oscs };
+      activeVoice = voice;
+      lastSoundTs = Date.now();
+      lastSoundTone = t;
+      setTimeout(() => {
+        if (activeVoice === voice) activeVoice = null;
+        try { master.disconnect(); } catch (_) {}
+      }, Math.max(80, Math.round((endAt - t0) * 1000) + 40));
+    };
+
+    if (ctx.state === "suspended") {
+      if (o.forcePreview) {
+        try {
+          ctx.resume().then(trigger).catch(() => {});
+        } catch (_) {}
+      }
+      return false;
+    }
+    trigger();
+    return true;
+  }
+
   function ensureToastHost() {
     let host = document.getElementById("saas-toasts");
     if (!host) {
       host = document.createElement("div");
       host.id = "saas-toasts";
       host.setAttribute("aria-live", "polite");
-      host.setAttribute("role", "status");
+      host.setAttribute("aria-relevant", "additions text");
       document.body.appendChild(host);
     }
+    applyToastHostCfg();
     return host;
   }
 
-  window.saasToast = function (msg, tone = "ok", ms = 3600, action = null) {
+  function dismissToastEl(el) {
+    if (!el || el.dataset.closing === "1") return;
+    el.dataset.closing = "1";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.dataset.stNan === "none" ||
+      document.documentElement.classList.contains("ra");
+    if (reduced) {
+      el.remove();
+      return;
+    }
+    el.style.opacity = "0";
+    el.style.transform = "translateY(4px)";
+    el.style.transition = "opacity .18s, transform .18s";
+    setTimeout(() => el.remove(), 200);
+  }
+
+  window.saasToast = function (msg, tone = "ok", ms = null, action = null, opts = null) {
+    const o = opts && typeof opts === "object" ? opts : {};
+    const cleanMsg = String(msg || "").trim();
+    if (!cleanMsg) return;
+    const normTone = normalizeToastTone(tone);
+    const nowMs = Date.now();
+    const msgSig = normTone + "|" + cleanMsg;
+    if (!o.forcePreview) {
+      const prevTs = recentToastSig.get(msgSig) || 0;
+      if (nowMs - prevTs < 380) return;
+      recentToastSig.set(msgSig, nowMs);
+      if (recentToastSig.size > 40) {
+        for (const [k, v] of recentToastSig.entries()) {
+          if (nowMs - v > 3000) recentToastSig.delete(k);
+        }
+      }
+    }
+
     const host = ensureToastHost();
+    const maxT = toastSoundCfg.maxToasts || 4;
+    while (host.children.length >= maxT) {
+      host.firstElementChild.remove();
+    }
+
     const el = document.createElement("div");
-    el.className = "saas-toast " + tone;
+    el.className = "saas-toast " + normTone;
+    el.setAttribute("role", (normTone === "no" || normTone === "crit") ? "alert" : "status");
+    el.setAttribute("aria-atomic", "true");
+
+    const ic = document.createElement("span");
+    ic.className = "saas-toast-ic";
+    ic.setAttribute("aria-hidden", "true");
+    ic.innerHTML = TOAST_ICONS[normTone] || TOAST_ICONS.in;
+    el.appendChild(ic);
+
     const span = document.createElement("span");
-    span.textContent = String(msg || "");
+    span.className = "saas-toast-msg";
+    if (normTone === "crit" && !/^alerte critique/i.test(cleanMsg)) {
+      const tag = document.createElement("span");
+      tag.className = "saas-toast-tag";
+      tag.textContent = "Critique";
+      span.appendChild(tag);
+    }
+    const meta = TOAST_SOUND_TYPES.find(x => x.key === normTone);
+    if (meta && !cleanMsg.toLowerCase().startsWith(meta.sr.toLowerCase())) {
+      const sr = document.createElement("span");
+      sr.className = "sr";
+      sr.textContent = meta.sr + " : ";
+      span.appendChild(sr);
+    }
+    span.appendChild(document.createTextNode(cleanMsg));
     el.appendChild(span);
+
     if (action && action.href && action.label) {
       const a = document.createElement("a");
       a.className = "saas-toast-act";
@@ -24213,13 +24735,244 @@ body.is-dash-dragging-any *{
       a.textContent = String(action.label);
       el.appendChild(a);
     }
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "saas-toast-x";
+    closeBtn.setAttribute("aria-label", "Fermer la notification");
+    closeBtn.textContent = "×";
+    closeBtn.onclick = () => dismissToastEl(el);
+    el.appendChild(closeBtn);
+
     host.appendChild(el);
-    setTimeout(() => {
-      el.style.opacity = "0";
-      el.style.transform = "translateY(4px)";
-      el.style.transition = "opacity .18s, transform .18s";
-      setTimeout(() => el.remove(), 200);
-    }, ms);
+    playToastSound(normTone, { sig: msgSig, forcePreview: !!o.forcePreview });
+
+    const defDur = toastSoundCfg.durationMs || 3600;
+    const displayMs = o.ms != null
+      ? Math.max(1200, +o.ms || defDur)
+      : (ms != null && defDur === 3600 ? Math.max(1200, +ms || defDur) : defDur);
+    setTimeout(() => dismissToastEl(el), displayMs);
+  };
+
+  let critBootSeeded = false;
+  const seenCritAlertKeys = new Set();
+  window.__checkNewCriticalAlerts = function (allAl) {
+    try {
+      const list = Array.isArray(allAl) ? allAl : (typeof alerts === "function" ? alerts() : []);
+      const crits = list.filter(x => x && x[0] === "no");
+      const currentKeys = new Set(crits.map(x => String(x[1] || "").slice(0, 120)));
+      if (!critBootSeeded) {
+        critBootSeeded = true;
+        currentKeys.forEach(k => seenCritAlertKeys.add(k));
+        return;
+      }
+      const newKeys = [];
+      currentKeys.forEach(k => {
+        if (!seenCritAlertKeys.has(k)) newKeys.push(k);
+      });
+      seenCritAlertKeys.clear();
+      currentKeys.forEach(k => seenCritAlertKeys.add(k));
+      if (newKeys.length && audioUnlocked && Date.now() - lastSoundTs > 600) {
+        playToastSound("crit", { sig: "crit-state:" + newKeys[0] });
+      }
+    } catch (_) {}
+  };
+
+  window.__toastSoundApi = {
+    get: () => sanitizeToastSoundCfg(toastSoundCfg),
+    set: patch => {
+      toastSoundCfg = sanitizeToastSoundCfg(Object.assign({}, toastSoundCfg, patch || {}));
+      saveToastSoundCfg();
+      return toastSoundCfg;
+    },
+    reset: () => {
+      toastSoundCfg = defaultToastSoundCfg();
+      saveToastSoundCfg();
+      return toastSoundCfg;
+    },
+    play: (tone, opts) => playToastSound(tone, opts),
+    test: tone => {
+      const meta = TOAST_SOUND_TYPES.find(x => x.key === tone) || TOAST_SOUND_TYPES[0];
+      const typeCfg = toastSoundCfg.types[meta.key];
+      const muted = !toastSoundCfg.enabled || toastSoundCfg.volume <= 0 || !(typeCfg && typeCfg.enabled);
+      window.saasToast(
+        muted ? meta.sample + " (Mode silencieux actif)" : meta.sample,
+        meta.key,
+        null,
+        null,
+        { forcePreview: true }
+      );
+    },
+    isUnlocked: () => audioUnlocked,
+    presets: TOAST_SOUND_PRESETS,
+    types: TOAST_SOUND_TYPES,
+    positions: TOAST_POSITIONS,
+    durations: TOAST_DURATIONS
+  };
+
+  window.__stToastSoundPanel = function () {
+    const cfg = toastSoundCfg;
+    const mutedAll = !cfg.enabled || cfg.volume <= 0;
+    const rowsHtml = TOAST_SOUND_TYPES.map(t => {
+      const tc = cfg.types[t.key] || { enabled: true, sound: TOAST_SOUND_PRESETS[t.key][0][0] };
+      const presets = TOAST_SOUND_PRESETS[t.key] || [];
+      return (
+        '<div class="st-ts-row' + (tc.enabled && !mutedAll ? '' : ' is-off') + '" data-tone="' + esc(t.key) + '">' +
+          '<div class="st-ts-row-hd">' +
+            '<span class="st-ts-type"><span class="st-ts-dot" aria-hidden="true"></span>' + esc(t.label) + '</span>' +
+            '<label class="st-k" for="st-ts-en-' + esc(t.key) + '" style="margin:0;min-height:28px;gap:8px">' +
+              '<input id="st-ts-en-' + esc(t.key) + '" type="checkbox" data-ts-type-en="' + esc(t.key) + '"' + (tc.enabled ? ' checked' : '') + '>' +
+              '<span>' + (tc.enabled ? 'Activé' : 'Coupé') + '</span>' +
+            '</label>' +
+          '</div>' +
+          '<div class="st-ts-row-ctrl">' +
+            '<select data-ts-type-snd="' + esc(t.key) + '" aria-label="Son pour ' + esc(t.label) + '">' +
+              presets.map(([val, lbl]) => '<option value="' + esc(val) + '"' + (tc.sound === val ? ' selected' : '') + '>' + esc(lbl) + '</option>').join("") +
+            '</select>' +
+            '<button type="button" class="btn g s" data-ts-test="' + esc(t.key) + '">Tester</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    return (
+      '<div class="st-ts-wrap" id="st-ts-mod">' +
+        '<div class="st-ts-top' + (mutedAll ? ' is-muted' : '') + '">' +
+          '<div class="st-ts-top-main">' +
+            '<strong>' + (mutedAll ? 'Mode silencieux actif' : 'Sons des toasts et alertes activés') + '</strong>' +
+            '<small>' + (mutedAll ? 'Les toasts restent visibles avec icône et texte, sans aucun son.' : 'Son distinct par type, sans doublon ni chevauchement, après interaction.') + '</small>' +
+          '</div>' +
+          '<label class="st-k st-ts-top-ctrl" for="st-ts-master" style="margin:0">' +
+            '<input id="st-ts-master" type="checkbox" data-ts-k="enabled"' + (cfg.enabled ? ' checked' : '') + '>' +
+            '<span>' + (cfg.enabled ? 'Sons actifs' : 'Tout couper') + '</span>' +
+          '</label>' +
+        '</div>' +
+        '<div class="st-ts-vol">' +
+          '<div class="st-r">' +
+            '<label for="st-ts-vol-rng" class="st-rt"><span>Volume général des sons</span><output id="st-ts-vol-out">' + cfg.volume + ' %</output></label>' +
+            '<div class="st-rs">' +
+              '<span class="st-rm" aria-hidden="true">0 %</span>' +
+              '<div class="st-rk" style="--r:' + (cfg.volume / 100) + '">' +
+                '<input id="st-ts-vol-rng" type="range" min="0" max="100" step="5" value="' + cfg.volume + '" data-ts-k="volume" aria-valuetext="' + cfg.volume + ' %">' +
+              '</div>' +
+              '<span class="st-rm" aria-hidden="true">100 %</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="st-ts-list" role="group" aria-label="Sons par type de notification">' + rowsHtml + '</div>' +
+        '<div class="st-ts-meta">' +
+          '<label>Durée d’affichage' +
+            '<select data-ts-k="durationMs">' +
+              TOAST_DURATIONS.map(([val, lbl]) => '<option value="' + val + '"' + (cfg.durationMs === val ? ' selected' : '') + '>' + esc(lbl) + '</option>').join("") +
+            '</select>' +
+          '</label>' +
+          '<label>Position à l’écran' +
+            '<select data-ts-k="position">' +
+              TOAST_POSITIONS.map(([val, lbl]) => '<option value="' + esc(val) + '"' + (cfg.position === val ? ' selected' : '') + '>' + esc(lbl) + '</option>').join("") +
+            '</select>' +
+          '</label>' +
+          '<label>Toasts max. affichés' +
+            '<select data-ts-k="maxToasts">' +
+              [1, 2, 3, 4, 5, 6, 8].map(val => '<option value="' + val + '"' + (cfg.maxToasts === val ? ' selected' : '') + '>' + val + (val === 1 ? ' toast' : ' toasts') + '</option>').join("") +
+            '</select>' +
+          '</label>' +
+        '</div>' +
+        '<div class="st-ts-foot">' +
+          '<small>Accessibilité : chaque toast conserve texte, icône et couleur sémantique même en mode silencieux.</small>' +
+          '<button type="button" class="btn g s" data-ts-reset="1">Réinitialiser</button>' +
+        '</div>' +
+      '</div>'
+    );
+  };
+
+  window.__stToastSoundBind = function (rootEl, rerender) {
+    if (!rootEl) return;
+    const mod = rootEl.querySelector("#st-ts-mod");
+    if (!mod || mod.dataset.bound === "1") return;
+    mod.dataset.bound = "1";
+
+    mod.addEventListener("input", e => {
+      const t = e.target;
+      if (!t || !t.dataset || t.dataset.tsK !== "volume") return;
+      const vol = Math.max(0, Math.min(100, Math.round(+t.value || 0)));
+      toastSoundCfg = sanitizeToastSoundCfg(Object.assign({}, toastSoundCfg, { volume: vol }));
+      saveToastSoundCfg();
+      const out = mod.querySelector("#st-ts-vol-out");
+      if (out) out.textContent = vol + " %";
+      const rk = t.closest(".st-rk");
+      if (rk) rk.style.setProperty("--r", vol / 100);
+      t.setAttribute("aria-valuetext", vol + " %");
+      const top = mod.querySelector(".st-ts-top");
+      const mutedAll = !toastSoundCfg.enabled || vol <= 0;
+      if (top) {
+        top.classList.toggle("is-muted", mutedAll);
+        const st = top.querySelector("strong");
+        const sm = top.querySelector("small");
+        if (st) st.textContent = mutedAll ? "Mode silencieux actif" : "Sons des toasts et alertes activés";
+        if (sm) sm.textContent = mutedAll
+          ? "Les toasts restent visibles avec icône et texte, sans aucun son."
+          : "Son distinct par type, sans doublon ni chevauchement, après interaction.";
+      }
+      mod.querySelectorAll(".st-ts-row").forEach(row => {
+        const tp = row.dataset.tone;
+        const tc = toastSoundCfg.types[tp];
+        row.classList.toggle("is-off", mutedAll || !(tc && tc.enabled));
+      });
+      const pvPill = document.getElementById("st-ts-pv-pill");
+      if (pvPill) {
+        pvPill.textContent = mutedAll
+          ? "Mode silencieux"
+          : "Volume " + vol + " % · " + (Math.round((toastSoundCfg.durationMs || 3600) / 100) / 10) + " s";
+      }
+    });
+
+    mod.addEventListener("change", e => {
+      const t = e.target;
+      if (!t || !t.dataset) return;
+      if (t.dataset.tsK) {
+        const k = t.dataset.tsK;
+        const val = k === "enabled" ? !!t.checked : (k === "durationMs" || k === "maxToasts" || k === "volume") ? +t.value : t.value;
+        toastSoundCfg = sanitizeToastSoundCfg(Object.assign({}, toastSoundCfg, { [k]: val }));
+        saveToastSoundCfg();
+        if (typeof rerender === "function") rerender(`[data-ts-k="${k}"]`);
+        return;
+      }
+      if (t.dataset.tsTypeEn) {
+        const tp = t.dataset.tsTypeEn;
+        const nextTypes = Object.assign({}, toastSoundCfg.types, {
+          [tp]: Object.assign({}, toastSoundCfg.types[tp], { enabled: !!t.checked })
+        });
+        toastSoundCfg = sanitizeToastSoundCfg(Object.assign({}, toastSoundCfg, { types: nextTypes }));
+        saveToastSoundCfg();
+        if (typeof rerender === "function") rerender(`[data-ts-type-en="${tp}"]`);
+        return;
+      }
+      if (t.dataset.tsTypeSnd) {
+        const tp = t.dataset.tsTypeSnd;
+        const nextTypes = Object.assign({}, toastSoundCfg.types, {
+          [tp]: Object.assign({}, toastSoundCfg.types[tp], { sound: t.value })
+        });
+        toastSoundCfg = sanitizeToastSoundCfg(Object.assign({}, toastSoundCfg, { types: nextTypes }));
+        saveToastSoundCfg();
+        playToastSound(tp, { forcePreview: true });
+      }
+    });
+
+    mod.addEventListener("click", e => {
+      const testBtn = e.target.closest && e.target.closest("[data-ts-test]");
+      if (testBtn) {
+        e.preventDefault();
+        window.__toastSoundApi.test(testBtn.dataset.tsTest);
+        return;
+      }
+      const rstBtn = e.target.closest && e.target.closest("[data-ts-reset]");
+      if (rstBtn) {
+        e.preventDefault();
+        window.__toastSoundApi.reset();
+        window.saasToast("Réglages Toasts et alertes rétablis par défaut.", "ok", null, null, { forcePreview: true });
+        if (typeof rerender === "function") rerender("[data-ts-reset]");
+      }
+    });
   };
 
   /* Remplacement non-bloquant des alert() dans l'iframe */
@@ -25159,7 +25912,7 @@ body.is-dash-dragging-any *{
           '<label class="chk" style="margin:0"><input type="checkbox" name="emailOn"' + (cfg.email ? " checked" : "") + '><span>Activer les notifications par E-mail</span></label>' +
           '<div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap">' +
             '<a class="btn g s" id="stk-email-test" href="' + esc(mailAllHref) + '">Préparer l’e-mail (' + lows.length + ')</a>' +
-            '<button type="button" class="btn g s" id="stk-open-st-no">Paramètres e-mail (Stock &amp; Budgets)</button>' +
+            '<button type="button" class="btn g s" id="stk-open-st-no">Notification, son et Badges (Paramètres)</button>' +
           '</div>' +
         '</div>' +
         '<div class="f2" style="margin-top:8px">' +
@@ -27256,7 +28009,7 @@ body.is-dash-dragging-any *{
             urgentLots.length === 1
               ? "Alerte péremption : 1 lot expire sous 15 jours (" + lotN(urgentLots[0].o) + ")."
               : "Alerte péremption : " + urgentLots.length + " lots expirent sous 15 jours.",
-            urgentLots.some(x => x.info.crit) ? "no" : "wa",
+            urgentLots.some(x => x.info.crit) ? "crit" : "wa",
             4800
           );
         }
@@ -27274,7 +28027,7 @@ body.is-dash-dragging-any *{
             prodLowList.length === 1
               ? "Alerte seuil de stock : « " + firstLow.name + " » (" + n(firstLow.kg) + " kg / seuil " + n(firstLow.min) + " kg)."
               : "Alerte seuil de stock : " + prodLowList.length + " produits sous le seuil d’alerte défini.",
-            hasCritLow ? "no" : "wa",
+            hasCritLow ? "crit" : "wa",
             5200
           );
         }
@@ -28224,7 +28977,7 @@ body.is-dash-dragging-any *{
           const pctTxt = a.pct.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " %";
           window.saasToast(
             "Alerte budget (« " + a.name + " ») : dépenses à " + pctTxt + " du budget prévu (" + f(a.depenses) + " / " + f(a.budget) + ").",
-            a.isOver100 ? "no" : "wa",
+            a.isOver100 ? "crit" : "wa",
             5200
           );
         } else {
@@ -28232,7 +28985,7 @@ body.is-dash-dragging-any *{
           const hasOver = newly.some(a => a.isOver100);
           window.saasToast(
             "Alerte budget (> 90 %) : " + newly.length + " produits concernés — " + summary + (newly.length > 3 ? "…" : "") + ".",
-            hasOver ? "no" : "wa",
+            hasOver ? "crit" : "wa",
             5400
           );
         }
@@ -35545,7 +36298,7 @@ body.is-dash-dragging-any *{
       title: "Alertes & marge",
       heading: "6. Activer les alertes hebdomadaires et le calculateur",
       desc: "Activez le récapitulatif hebdomadaire par e-mail (stocks critiques et créances) et testez le calculateur flottant de marge nette dans Opérations.",
-      cta: "Paramètres de notification",
+      cta: "Notification, son et Badges",
       fn: () => { if (typeof window.openSettings === "function") window.openSettings("no"); },
       autoDone: () => typeof S !== "undefined" && !!(S.stkNotif && S.stkNotif.weeklyOn)
     }
